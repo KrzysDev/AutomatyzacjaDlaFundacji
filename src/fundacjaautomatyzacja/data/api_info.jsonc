@@ -1,0 +1,274 @@
+{
+    // =========================================================================
+    // A. PRAWO I LEGISLACJA
+    // Źródła danych (API, RSS, portale WWW) do monitorowania zmian prawnych
+    // w obszarze zdrowia psychicznego, niepełnosprawności, orzecznictwa i świadczeń.
+    // =========================================================================
+
+    "A01_eli_api_sejmu": {
+        "id": "A01",
+        "name": "ELI API Sejmu: Dziennik Ustaw i Monitor Polski",
+        "access_type": "rest_api",
+        "priority": "wysoki",
+        "base_url": "https://api.sejm.gov.pl/eli",
+        "docs": [
+            "https://api.sejm.gov.pl/eli.html",
+            "https://api.sejm.gov.pl/eli/openapi/"
+        ],
+        "description": "Nowe ustawy, rozporządzenia, obwieszczenia, metadane i teksty aktów (PDF, czasem HTML).",
+        "target_topics": [
+            "zdrowie psychiczne",
+            "niepełnosprawność",
+            "orzecznictwo",
+            "świadczenia"
+        ],
+        "urls": {
+            "no_parameter": [
+                "https://api.sejm.gov.pl/eli/statuses",
+                "https://api.sejm.gov.pl/eli/references",
+                "https://api.sejm.gov.pl/eli/type",
+                "https://api.sejm.gov.pl/eli/keywords",
+                "https://api.sejm.gov.pl/eli/institutions",
+                "https://api.sejm.gov.pl/eli/acts"
+            ],
+            "with_parameters": [
+                "https://api.sejm.gov.pl/eli/acts/{publisher}",
+                "https://api.sejm.gov.pl/eli/acts/{publisher}/{year}",
+                "https://api.sejm.gov.pl/eli/acts/{publisher}/{year}/{position}",
+                "https://api.sejm.gov.pl/eli/acts/{publisher}/{year}/{position}/text.pdf",
+                "https://api.sejm.gov.pl/eli/acts/{publisher}/{year}/{position}/text.html",
+                "https://api.sejm.gov.pl/eli/acts/{publisher}/{year}/{position}/references",
+                "https://api.sejm.gov.pl/eli/acts/search",
+                "https://api.sejm.gov.pl/eli/changes/acts?since={date}&limit={limit}&offset={offset}"
+
+                // example usage: https://api.sejm.gov.pl/eli/changes/acts?since=2026-12-10T00:00:00&limit=20&offset=0
+                // search params (/eli/acts/search): publisher (DU|MP), year, title, keyword, type, inForce (1), limit, offset
+
+                // syntax który zwraca:
+                /*
+                {
+                    "items": [
+                        {
+                            "ELI": "DU/2026/1234",
+                            "address": "WDU20260001234",
+                            "publisher": "DU",
+                            "year": 2026,
+                            "volume": 0,
+                            "pos": 1234,
+                            "displayAddress": "Dz.U. 2026 poz. 1234",
+                            "title": "Rozporządzenie Ministra Zdrowia z dnia ... w sprawie ...",
+                            "type": "Rozporządzenie",
+                            "status": "obowiązujący",
+                            "promulgation": "2026-12-09",
+                            "announcementDate": "2026-12-09",
+                            "changeDate": "2026-12-10T10:27:20",
+                            "textPDF": true,
+                            "textHTML": false
+                        }
+                    ],
+                    "offset": 0,
+                    "count": 20,
+                    "totalCount": 347,
+                    "searchQuery": { "publisher": "DU", "year": 2026, "title": "", "keyword": [] }
+                }
+                */
+            ]
+        }
+    },
+
+    "A02_sejm_api_druki_procesy": {
+        "id": "A02",
+        "name": "API Sejmu: druki sejmowe i procesy legislacyjne",
+        "access_type": "rest_api",
+        "priority": "wysoki",
+        "base_url": "https://api.sejm.gov.pl",
+        "docs": [
+            "https://api.sejm.gov.pl/"
+        ],
+        "current_term": 10, // Obecna kadencja Sejmu RP to 10 (term10)
+        "description": "Projekty ustaw jeszcze w trakcie prac, przebieg procesu legislacyjnego i załączniki do druków.",
+        "urls": {
+            "no_parameter": [],
+            "with_parameters": [
+                "https://api.sejm.gov.pl/sejm/term{N}/prints",
+                "https://api.sejm.gov.pl/sejm/term{N}/prints/{num}",
+                "https://api.sejm.gov.pl/sejm/term{N}/prints/{num}/{fileName}",
+                "https://api.sejm.gov.pl/sejm/term{N}/processes",
+                "https://api.sejm.gov.pl/sejm/term{N}/processes/passed",
+                "https://api.sejm.gov.pl/sejm/term{N}/processes/{num}",
+                "https://api.sejm.gov.pl/sejm/term{N}/processes/{num}/attachment/{fileName}"
+            ]
+        }
+    },
+
+    "A03_eli_isap_portale": {
+        "id": "A03",
+        "name": "ELI i ISAP (przeglądarki aktów prawnych)",
+        "access_type": "web",
+        "priority": "niski",
+        "description": "To samo co A01 w formie strony WWW (do ręcznego sprawdzania; programowo lepiej używać A01).",
+        "urls": {
+            "no_parameter": [
+                "https://eli.gov.pl",
+                "https://isap.sejm.gov.pl"
+            ],
+            "with_parameters": [
+                "https://eli.gov.pl/eli/{publisher}/{year}/{position}/ogl",
+                "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id={address}"
+            ]
+        }
+    },
+
+    "A04_dziennik_ustaw_portal": {
+        "id": "A04",
+        "name": "Dziennik Ustaw (portal)",
+        "access_type": "web",
+        "priority": "niski",
+        "description": "Oficjalne ogłoszenia aktów; dla programu lepsze jest API (A01).",
+        "urls": {
+            "no_parameter": [
+                "https://dziennikustaw.gov.pl",
+                "https://dziennikustaw.gov.pl/DU"
+            ],
+            "with_parameters": [
+                "https://dziennikustaw.gov.pl/DU/{year}/{position}"
+            ]
+        }
+    },
+
+    "A05_rcl_legislacja": {
+        "id": "A05",
+        "name": "Rządowe Centrum Legislacji (RCL)",
+        "access_type": "web_scrape",
+        "priority": "WYSOKI",
+        "description": "Projekty ustaw i rozporządzeń na wczesnym etapie, konsultacje publiczne (tu najwcześniej widać zmiany).",
+        "notes": "Brak publicznego REST API i oficjalnych kanałów RSS; monitorowanie przez pobieranie i parsowanie HTML.",
+        "target_topics": [
+            "nowelizacja ustawy o ochronie zdrowia psychicznego",
+            "rozporządzenia o programach wsparcia"
+        ],
+        "urls": {
+            "no_parameter": [
+                "https://legislacja.gov.pl",
+                "https://legislacja.rcl.gov.pl",
+                "https://legislacja.rcl.gov.pl/projekty"
+            ],
+            "with_parameters": [
+                "https://legislacja.rcl.gov.pl/projekt/{project_id}",
+                "https://legislacja.rcl.gov.pl/projekt/{project_id}/katalog/{catalog_id}"
+            ]
+        }
+    },
+
+    "A06_senat_rp": {
+        "id": "A06",
+        "name": "Senat RP",
+        "access_type": "web_scrape",
+        "priority": "średni",
+        "description": "Prace nad ustawami po uchwaleniu przez Sejm.",
+        "notes": "Brak publicznego REST API dla druków senackich; monitorowanie przez HTML lub powiązane etapy w API Sejmu (A02).",
+        "urls": {
+            "no_parameter": [
+                "https://www.senat.gov.pl",
+                "https://www.senat.gov.pl/prace/druki/",
+                "https://www.senat.gov.pl/prace/proces-legislacyjny/"
+            ],
+            "with_parameters": []
+        }
+    },
+
+    "A07_eur_lex": {
+        "id": "A07",
+        "name": "EUR-Lex (prawo UE)",
+        "access_type": "rss_and_web",
+        "priority": "średni",
+        "description": "Dyrektywy i rozporządzenia UE dot. zdrowia, niepełnosprawności i dostępności; zapisane wyszukiwania można dostać jako RSS.",
+        "notes": "Własne wyszukiwania RSS tworzy się przez konto My EUR-Lex; dostępne są też predefiniowane kanały RSS i wyszukiwarka search.html.",
+        "urls": {
+            "no_parameter": [
+                "https://eur-lex.europa.eu",
+                // Predefiniowany kanał RSS dla aktów Parlamentu i Rady (kategoria 1)
+                "https://eur-lex.europa.eu/EN/display-feed.rss?rssId=1"
+            ],
+            "with_parameters": [
+                "https://eur-lex.europa.eu/search.html?type=advanced&lang={lang}&DTS_DOM=EU_LAW&SUBDOM_INIT=EU_LAW&DTS_SUBDOM=LEGISLATION&textScope0=ti-te&andText0={query}",
+                "https://eur-lex.europa.eu/EN/display-feed.rss?rssId={rss_id}"
+            ]
+        }
+    },
+
+    "A08_rzecznik_praw_obywatelskich": {
+        "id": "A08",
+        "name": "Rzecznik Praw Obywatelskich (RPO)",
+        "access_type": "web_scrape",
+        "priority": "wysoki",
+        "description": "Opinie RPO do projektów ustaw (np. o ochronie zdrowia psychicznego), wystąpienia, sprawy osób z niepełnosprawnościami.",
+        "notes": "Oficjalny serwis i BIP RPO pod adresem bip.brpo.gov.pl (oraz brpo.gov.pl). Brak oficjalnego API i RSS - do parsowania HTML.",
+        "urls": {
+            "no_parameter": [
+                "https://bip.brpo.gov.pl",
+                "https://brpo.gov.pl"
+            ],
+            "with_parameters": []
+        }
+    },
+
+    "A09_rzecznik_praw_pacjenta": {
+        "id": "A09",
+        "name": "Rzecznik Praw Pacjenta (RPP)",
+        "access_type": "web_scrape",
+        "priority": "wysoki",
+        "description": "Stanowiska, komunikaty, prawa pacjentów psychiatrycznych.",
+        "notes": "Oficjalna podstrona na gov.pl (rpp.gov.pl przekierowuje na www.gov.pl/web/rpp). Brak publicznego API.",
+        "urls": {
+            "no_parameter": [
+                "https://www.gov.pl/web/rpp",
+                "https://www.gov.pl/web/rpp/aktualnosci"
+            ],
+            "with_parameters": []
+        }
+    },
+
+    "A10_pelnomocnik_osob_niepelnosprawnych": {
+        "id": "A10",
+        "name": "Pełnomocnik Rządu ds. Osób Niepełnosprawnych (BON)",
+        "access_type": "web_scrape",
+        "priority": "wysoki",
+        "description": "Projekty, programy, komunikaty o wsparciu osób z niepełnosprawnościami.",
+        "notes": "Dedykowany portal Biura Pełnomocnika to niepelnosprawni.gov.pl; jednostka działa w strukturze MRPiPS (gov.pl/web/rodzina).",
+        "urls": {
+            "no_parameter": [
+                "https://niepelnosprawni.gov.pl",
+                "https://www.gov.pl/web/rodzina"
+            ],
+            "with_parameters": []
+        }
+    },
+
+    "A11_dane_gov_pl": {
+        "id": "A11",
+        "name": "Portal Danych Publicznych (dane.gov.pl)",
+        "access_type": "rest_api",
+        "priority": "niski",
+        "base_url": "https://api.dane.gov.pl/1.4",
+        "docs": [
+            "https://api.dane.gov.pl/doc"
+        ],
+        "description": "Otwarte zbiory danych (m.in. rejestry), część z API. Dobre źródło danych uzupełniających, nie newsów.",
+        "notes": "Publiczne REST API bez wymagania klucza API.",
+        "urls": {
+            "no_parameter": [
+                "https://dane.gov.pl",
+                "https://api.dane.gov.pl/1.4/datasets",
+                "https://api.dane.gov.pl/1.4/resources"
+            ],
+            "with_parameters": [
+                "https://api.dane.gov.pl/1.4/datasets?q={query}&page={page}&per_page={per_page}",
+                "https://api.dane.gov.pl/1.4/datasets/{dataset_id}",
+                "https://api.dane.gov.pl/1.4/resources/{resource_id}"
+
+                // example usage: https://api.dane.gov.pl/1.4/datasets?q=niepelnosprawnosc&page=1&per_page=10
+            ]
+        }
+    }
+}
