@@ -2,12 +2,16 @@
 
 import datetime
 from email.utils import parsedate_to_datetime
+import hashlib
 import html
+import json
 import re
+from pathlib import Path
 from urllib.parse import urljoin
 import xml.etree.ElementTree as ET
 
 import requests
+from bs4 import BeautifulSoup
 
 
 class GovService:
@@ -34,6 +38,10 @@ class GovService:
         self.HEADERS = {
             "User-Agent": "FundacjaAutomatyzacja/0.1",
         }
+
+        # Nowe: monitorowanie strony MZ
+        self.ZDROWIE_URL = "https://www.gov.pl/web/zdrowie/aktualnosci3"
+        self.STATE_PATH = Path(__file__).resolve().parent.parent / "data" / "zdrowie_state.json"
 
     def _get_json(self, url, params=None):
         response = requests.get(
@@ -83,22 +91,41 @@ class GovService:
 
     # --- A01: ELI API Sejmu (Dziennik Ustaw i Monitor Polski) ---
 
-    def get_eli_latest_acts(self, days=7, limit=10, offset=0, publisher=None):
-        """Pobiera najnowsze akty ogłoszone w ciągu ostatnich `days` dni (posortowane od najnowszych)."""
-        params = {
-            "pubDateFrom": self._cutoff_date(days),
-            "sortBy": "announcementDate",
-            "sortDir": "desc",
-            "limit": limit,
-            "offset": offset,
-        }
-        if publisher:
-            params["publisher"] = publisher
+    def get_eli_latest_acts(self, days=7, publisher=None):
+        """Pobiera wszystkie akty ogłoszone w ciągu ostatnich `days` dni (posortowane od najnowszych)."""
+        all_items = []
+        offset = 0
+        total = None
+        page_size = 100
 
-        data = self._get_json(f"{self.BASE_DUIMP_URL}/acts/search", params=params)
+        while True:
+            params = {
+                "pubDateFrom": self._cutoff_date(days),
+                "sortBy": "announcementDate",
+                "sortDir": "desc",
+                "limit": page_size,
+                "offset": offset,
+            }
+            if publisher:
+                params["publisher"] = publisher
+
+            data = self._get_json(f"{self.BASE_DUIMP_URL}/acts/search", params=params)
+            batch = data.get("items", [])
+            if total is None:
+                total = data.get("totalCount")
+
+            if not batch:
+                break
+
+            all_items.extend(batch)
+            offset += len(batch)
+
+            if total is not None and len(all_items) >= total:
+                break
+
         return {
-            "total": data.get("totalCount"),
-            "items": data.get("items", []),
+            "total": total if total is not None else len(all_items),
+            "items": all_items,
         }
 
     def get_eli_changes(self, days=7, limit=10, offset=0):
@@ -243,7 +270,120 @@ class GovService:
             ]
         return items
 
+    def _extract_zdrowie_items(self, html_text: str) -> list[dict]:
+        """Wyciąga listę artykułów z HTML strony gov.pl/web/zdrowie/aktualnosci3."""
+        soup = BeautifulSoup(html_text, "html.parser")
+        items = []
+        for art in soup.select("article.article-area__article"):
+            a = art.select_one("a")
+            if not a:
+                continue
+            title = a.get_text(strip=True)
+            url = urljoin(self.ZDROWIE_URL, a.get("href", ""))
+            date_el = art.select_one("time, .date")
+            date = date_el.get_text(strip=True) if date_el else ""
+            items.append({"title": title, "url": url, "date": date})
+        return items
+
+    def _zdrowie_content_hash(self, items: list[dict]) -> str:
+        """Hash tylko z listy artykułów (bez nawigacji) – stabilny, bez false-positive z menu."""
+        payload = json.dumps(items, ensure_ascii=False, sort_keys=True)
+        return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+    def _load_zdrowie_state(self) -> dict | None:
+        if not self.STATE_PATH.exists():
+            return None
+        try:
+            return json.loads(self.STATE_PATH.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            return None
+
+    def _save_zdrowie_state(self, state: dict) -> None:
+        self.STATE_PATH.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    def _diff_items(
+        self, old_items: list[dict], new_items: list[dict]
+    ) -> dict:
+        """Zwraca diff: added, removed, modified (różnice w title/date przy tym samym URL)."""
+        old_by_url = {it["url"]: it for it in old_items}
+        new_by_url = {it["url"]: it for it in new_items}
+        added = [it for url, it in new_by_url.items() if url not in old_by_url]
+        removed = [it for url, it in old_by_url.items() if url not in new_by_url]
+        modified = []
+        for url, new_it in new_by_url.items():
+            if url in old_by_url:
+                old_it = old_by_url[url]
+                if old_it.get("title") != new_it.get("title") or old_it.get("date") != new_it.get("date"):
+                    modified.append({"old": old_it, "new": new_it})
+        return {"added": added, "removed": removed, "modified": modified}
+
+    def get_zdrowie_state(self) -> dict | None:
+        """Zwraca zapisany stan (hash, items, timestamp)."""
+        return self._load_zdrowie_state()
+
+    def check_zdrowie_changes(self, page: int = 1, size: int = 10) -> dict:
+        """Sprawdza, czy na stronie pojawiły się nowe/update'owane artykuły.
+
+        Zwraca słownik:
+        - changed: bool
+        - diff: {'added': [...], 'removed': [...], 'modified': [...]} (tylko przy changed=True)
+        - items: lista aktualnych artykułów
+        - previous_hash: hash ze stanu poprzedniego (lub None)
+        """
+        url = f"{self.ZDROWIE_URL}?page={page}&size={size}"
+        html_text = self._get_text(url)
+        items = self._extract_zdrowie_items(html_text)
+        content_hash = self._zdrowie_content_hash(items)
+        now = datetime.datetime.now(datetime.timezone.utc).isoformat()
+
+        state = self._load_zdrowie_state()
+
+        if state is None:
+            # pierwszy raz – zapisujemy stan, bez wykrywania zmian
+            self._save_zdrowie_state(
+                {
+                    "url": url,
+                    "hash": content_hash,
+                    "checked_at": now,
+                    "items": items,
+                }
+            )
+            return {
+                "changed": False,
+                "reason": "initial_state_saved",
+                "items": items,
+                "previous_hash": None,
+            }
+
+        if state.get("hash") == content_hash:
+            # bez zmian – aktualizujemy timestamp i items
+            state["checked_at"] = now
+            state["items"] = items
+            self._save_zdrowie_state(state)
+            return {
+                "changed": False,
+                "reason": "no_changes",
+                "items": items,
+                "previous_hash": state.get("hash"),
+            }
+
+        # hash się zmienił – obliczamy diff
+        diff = self._diff_items(state.get("items", []), items)
+        new_state = {
+            "url": url,
+            "hash": content_hash,
+            "checked_at": now,
+            "items": items,
+        }
+        self._save_zdrowie_state(new_state)
+        return {
+            "changed": True,
+            "diff": diff,
+            "items": items,
+            "previous_hash": state.get("hash"),
+        }
+
 
 if __name__ == "__main__":
     gov_service = GovService()
-    print(gov_service.get_eli_latest_acts(days=2, limit=5))
+    print(gov_service.get_eli_latest_acts(days=2))

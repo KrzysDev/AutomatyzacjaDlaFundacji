@@ -1,158 +1,149 @@
-ochrona zdrowia psychicznego
-niepełnosprawni
-niezdolność do pracy
-choroby
-profilaktyka
+# Słowa kluczowe i reguły filtrowania dla fundacji zajmującej się leczeniem schizofrenii.
+#
+# Obsługiwane sekcje:
+#   [high]    (+5 pkt)  - frazy niemal na pewno istotne (próg domyślny = 4, więc 1 trafienie wystarcza)
+#   [medium]  (+2 pkt)  - frazy kontekstowe (wymagają min. 2 trafień lub połączenia z [high])
+#   [exclude] (-10 pkt) - wykluczenia odfiltrowujące najczęstszy szum (np. kierowcy, wojsko, rolnictwo)
+#
+# Zasady dopasowania:
+# - Obsługiwany jest symbol wieloznaczny `*` (np. `psychiatr*` łapie `psychiatria`, `psychiatryczny`, `psychiatrii`).
+# - Dopasowanie działa na tagach ELI (`keywords`) ORAZ na tytule aktu (`title`), bez rozróżniania wielkości liter.
+
+[high]
+schizofreni*
+psychiatr*
+psychiczn*
+zdrowi* psychicz*
+ochron* zdrowia psychicznego
+centr* zdrowia psychicznego
+przymus* bezpośredni*
+przeciwpsychotycz*
+neuroleptyk*
+psychoterap*
+psycholog*
+Krajowa Izba Psychologów
+Rzecznik* Praw Pacjenta
+praw* pacjenta
+opiek* psychiatrycz*
+leczen* psychiatrycz*
+szpital* psychiatrycz*
+oddział* psychiatrycz*
+opieka środowiskowa
+
+[medium]
+# Zdrowie, leki, refundacja i instytucje medyczne
+ochrona zdrowia
+opieka zdrowotna
+działalność lecznicza
+zakład* opieki zdrowotnej
+podmiot* lecznicz*
+szpital*
+lekarz*
+pacjent*
+świadczen* opieki zdrowotnej
+świadczenia zdrowotne
+świadczenia lecznicze
 rehabilitacja lecznicza
-rehabilitacja zawodowa
 badania kliniczne
-badania lekarskie
-diagnostyka laboratoryjna
 eksperyment medyczny
 dokumentacja medyczna
-rejestry medyczne
-praktyka lekarska
-lekarze
-pacjenci
-opieka zdrowotna
-ochrona zdrowia
-działalność lecznicza
-zakłady opieki zdrowotnej
-szpitale
-pogotowie ratunkowe
-lecznictwo odwykowe alkoholików
-narkomania
-przeciwdziałanie alkoholizmowi
-przymus bezpośredni
-komisje lekarskie
-krwiodawstwo
+ubezpieczenia zdrowotne
+leki i artykuły sanitarne
+refundacj*
+refundowan*
+aptek*
+produkt* lecznicz*
+leków
 Narodowy Fundusz Zdrowia
 Prezes Narodowego Funduszu Zdrowia
 Min. Zdrowia
-Ministerstwo Zdrowia
-Rzecznik Praw Pacjenta
-Agencja Oceny Technologii Medycznych i Taryfikacji
-Agencja Oceny Technologii Medycznych
+Minister* Zdrowia
+Agencja Oceny Technologii Medycznych*
 Agencja Badań Medycznych
 Fundusz Medyczny
-Centrum Medycznego Kształcenia Podyplomowego
-Centrum Egzaminów Medycznych
-Naczelna Rada Lekarska
-Krajowa Izba Psychologów
-Krajowa Izba Fizjoterapeutów
-Krajowa Izba Diagnostów Laboratoryjnych
-Krajowa Rada Transplantacyjna
-ubezpieczenia zdrowotne
-Urząd Rejestracji Produktów Leczniczych, Wyrobów Medycznych i Produktów Biobójczych
+Urząd Rejestracji Produktów Leczniczych*
 Główny Inspektorat Farmaceutyczny
-farmaceutyczne prawo
-farmaceutyczne środki
-leki i artykuły sanitarne
-apteki
-refundacja
-Państwowe Ratownictwo Medyczne
-Elektroniczny Krajowy System Monitoringu Orzekania o Niepełnosprawności
 Światowa Organizacja Zdrowia
-Krajowe Centrum Ochrony Radiologicznej w Ochronie Zdrowia
-Fundusz Rehabilitacji Osób Niepełnosprawnych
+praktyka lekarska
+zawod* medyczn*
+
+# Niepełnosprawność, orzecznictwo i wsparcie społeczne
+niepełnosprawn*
+niezdolność do pracy
+orzekan* o niepełnosprawności
+Elektroniczny Krajowy System Monitoringu Orzekania o Niepełnosprawności
 Państwowy Fundusz Rehabilitacji Osób Niepełnosprawnych
+Fundusz Rehabilitacji Osób Niepełnosprawnych
+Pełnomocnik* do Spraw Osób Niepełnosprawnych
 Krajowa Rada Konsultacyjna Osób Niepełnosprawnych
-Pełnomocnik do Spraw Osób Niepełnosprawnych
-zakłady pracy chronionej
+rehabilitacja zawodowa
+zakład* pracy chronionej
+warsztat* terapii zajęciowej
+środowiskow* dom* samopomocy
 renta socjalna
 renta inwalidzka
-inwalidzi
-zatrudnianie inwalidów i emerytów
-spółdzielczość inwalidzka
-asystencja osobista
-świadczenie wspierające
 zasiłek pielęgnacyjny
-zasiłki
-świadczenia
+świadczenie wspierające
 świadczenia rehabilitacyjne
-świadczenia socjalne
-świadczenia pieniężne
-świadczenia lecznicze
+asystencj* osobist*
 pomoc społeczna
-domy pomocy społecznej
-pracownicy socjalni
-Rada Pomocy Społecznej
-Min. Rodziny i Polityki Społecznej
-Ministerstwo Rodziny i Polityki Społecznej
-Min. Polityki Społecznej
-Ministerstwo Polityki Społecznej
-Zakład Ubezpieczeń Społecznych
-Fundusz Ubezpieczeń Społecznych
+dom* pomocy społecznej
+pracownic* socjaln*
 ubezpieczenia społeczne
 emerytury i renty
-Fundusz Solidarnościowy
-Karta Dużej Rodziny
-Polski Związek Głuchych
-Polski Związek Niewidomych
-niewidomi
-ulgi
-dodatki mieszkaniowe
-Krajowy Fundusz Mieszkaniowy
-Krajowy Plan Odbudowy
-dzieci
-młodzież
-młodociani
-pomoc dla dzieci i młodzieży
-pomoc dla rodzin
-Rzecznik Praw Dziecka
-Pełnomocnik Rządu do Spraw Dzieci
-Centrum Służby Rodzinie
-Instytut Pomnik - Centrum Zdrowia Dziecka w Warszawie
-Instytut Centrum Zdrowia Matki Polki w Łodzi
-studenci
-stypendia
-szkolnictwo
-Min. Edukacji
-Ministerstwo Edukacji i Nauki
-Karta Nauczyciela
-uczniowie i absolwenci szkół
-praktyki zawodowe
-szkolenie zawodowe
-zatrudnianie
-telepraca
-praca zdalna
-Państwowy Fundusz Aktywizacji Zawodowej
-Fundusz Pracy
-urzędy pracy
-zasiłek dla bezrobotnych
-bezrobocie
-Państwowa Inspekcja Pracy
-wypadki przy pracy
-choroby zawodowe
-służba medycyny pracy
-szkolenie pracowników
-urlopy bezpłatne
-wolontariat
-organizacje pozarządowe
-działalność pożytku publicznego
-Rada Działalności Pożytku Publicznego
-Min. do spraw Społeczeństwa Obywatelskiego
-Pełnomocnik Rządu do spraw społeczeństwa obywatelskiego
-fundacje
-dotacje
-Krajowy Komitet Rozwoju Ekonomii Społecznej
-przedsiębiorstwa społeczne
-spółdzielnie socjalne
-Narodowy Instytut Wolności
+Zakład Ubezpieczeń Społecznych
+ubezwłasnowolnien*
+kuratel*
+opiekun* prawny*
+
+# Prawa pacjenta / człowieka i wsparcie NGO (tylko w kontekście innych fraz [medium]/[high])
+Rzecznik* Praw Obywatelskich
 prawa człowieka
 ochrona praw człowieka
-prawa obywatelskie
-Rzecznik Praw Obywatelskich
-ochrona danych osobowych
-Urząd Ochrony Danych Osobowych
-tortury
-rodzinne i opiekuńcze prawo
-kodeks rodzinny i opiekuńczy
-pomoc prawna
-konsultacje społeczne
-petycje
-skargi i wnioski
-sztuczna inteligencja
-Komisja Rozwoju i Bezpieczeństwa Sztucznej Inteligencji
-cyfryzacja
-informatyzacja
+organizacje pozarządowe
+działalność pożytku publicznego
+ekonomi* społeczn*
+przedsiębiorstw* społeczn*
+spółdzielni* socjaln*
+
+[exclude]
+weterynar*
+zwierząt*
+zwierzęt*
+pasz*
+ubój*
+hodowl*
+rolnictw*
+nawoz*
+środków ochrony roślin
+leśn*
+łowieck*
+rybołówstw*
+wojskow*
+sił zbrojnych
+żołnierz*
+obronności
+policj*
+straż* graniczn*
+straż* pożarn*
+kierowc*
+ruchu drogow*
+transport* drogowego
+kolejow*
+lotnicz*
+morsk*
+żeglug*
+radiologiczn*
+krwiodawstw*
+transplantacj*
+Karta Nauczyciela
+szkolnictw* wyższ*
+uczelni*
+podatk*
+akcyz*
+celn*
+dodatków mieszkaniowych
+Krajowy Plan Odbudowy
+wypadk* przy pracy
+chorob* zawodow*
+medycyny pracy
