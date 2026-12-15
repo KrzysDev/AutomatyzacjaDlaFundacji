@@ -3,43 +3,26 @@ from pathlib import Path
 
 from fastapi import APIRouter
 from fundacjaautomatyzacja.services.gov_service import GovService
+from fundacjaautomatyzacja.services.relevance_filter import RelevanceFilter
 
-KEYWORDS_PATH = Path(__file__).resolve().parent.parent.parent / "data" / "keywords.txt"
+KEYWORDS_PATH = Path(__file__).resolve().parent.parent.parent / "data" / "keywords.json"
 
 router = APIRouter()
 
 
-def _load_keywords() -> set[str]:
-    with open(KEYWORDS_PATH, "r", encoding="utf-8") as f:
-        return {
-            line.strip().casefold()
-            for line in f
-            if line.strip() and not line.lstrip().startswith("#")
-        }
-
-
 @router.get("/gov/eli/latest-acts")
-def get_eli_latest_acts(days: int = 7):
+def get_eli_latest_acts(days: int = 7, min_score: int = 4):
     service = GovService()
-    keywords = _load_keywords()
+    relevance_filter = RelevanceFilter(KEYWORDS_PATH)
     items = service.get_eli_latest_acts(days=days)
 
-    to_return = []
-    for item in items["items"]:
-        item_keywords = item.get("keywords", [])
-        if isinstance(item_keywords, str):
-            item_keywords = [item_keywords]
-        if any(
-            kw.strip().casefold() in keywords
-            for kw in item_keywords
-            if isinstance(kw, str)
-        ):
-            item["links"] = service.get_act_web_links(
-                item["publisher"], item["year"], item["pos"]
-            )
-            to_return.append(item)
+    filtered = relevance_filter.filter_eli_items(items["items"], min_score=min_score)
+    for item in filtered:
+        item["links"] = service.get_act_web_links(
+            item["publisher"], item["year"], item["pos"]
+        )
 
-    return to_return
+    return filtered
 
 
 @router.get("/gov/zdrowie/changes")
