@@ -56,12 +56,14 @@ class RelevanceFilter:
             "excluded": excluded,
         }
 
-    def filter_eli_items(self, items: list[dict], min_score: int = 4) -> list[dict]:
+    def filter_items(self, items: list[dict], min_score: int = 4) -> list[dict]:
         scored: list[dict] = []
         for item in items:
+            extra_text = item.get("summary") or item.get("description") or item.get("text") or ""
             result = self.score_item(
                 title=item.get("title", ""),
                 keywords=item.get("keywords", []),
+                text=extra_text,
             )
             if result["score"] >= min_score:
                 scored.append(
@@ -73,7 +75,13 @@ class RelevanceFilter:
                 )
 
         scored.sort(
-            key=lambda it: (it["relevance_score"], it.get("announcementDate", "")),
+            key=lambda it: (
+                it["relevance_score"],
+                it.get("date") or it.get("announcementDate") or "",
+            ),
             reverse=True,
         )
         return scored
+
+    def filter_eli_items(self, items: list[dict], min_score: int = 4) -> list[dict]:
+        return self.filter_items(items, min_score=min_score)

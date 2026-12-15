@@ -23,14 +23,21 @@
     "rzecznika praw pacjenta",
     "prawa pacjenta",
     "praw pacjenta",
+    "prawach pacjenta",
     "opieka środowiskowa",
-    "opieki środowiskowej"
+    "opieki środowiskowej",
+    "mental health",
+    "schizophrenia",
+    "psychiatric",
+    "antipsychotic"
   ],
   "medium": [
     "ochrona zdrowia",
     "ochrony zdrowia",
+    "ochronie zdrowia",
     "opieka zdrowotna",
     "opieki zdrowotnej",
+    "opiece zdrowotnej",
     "działalność lecznicza",
     "działalności leczniczej",
     "zakład opieki zdrowotnej",
@@ -109,8 +116,10 @@
     "renty inwalidzkiej",
     "zasiłek pielęgnacyjny",
     "zasiłku pielęgnacyjnego",
+    "zasiłku pielęgnacyjnym",
     "świadczenie wspierające",
     "świadczenia wspierającego",
+    "świadczeniu wspierającym",
     "świadczenia rehabilitacyjne",
     "świadczeń rehabilitacyjnych",
     "asystencja osobista",
@@ -147,7 +156,9 @@
     "przedsiębiorstw społecznych",
     "spółdzielnia socjalna",
     "spółdzielni socjalnej",
-    "spółdzielnie socjalne"
+    "spółdzielnie socjalne",
+    "disability",
+    "medicinal products"
   ],
   "exclude": [
     "weterynar",
