@@ -1,12 +1,19 @@
 import datetime
+import importlib
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from fundacjaautomatyzacja.api.routers import gov_router
+main = importlib.import_module("fundacjaautomatyzacja.main")
+from fundacjaautomatyzacja.main import KEYWORDS_PATH, collect_digest
 from fundacjaautomatyzacja.services.gov_service import GovService
+from fundacjaautomatyzacja.services.relevance_filter import RelevanceFilter
 from fundacjaautomatyzacja.services.state_store import SeenStateStore
+
+
+def _filtered(items, min_score=4):
+    return RelevanceFilter(KEYWORDS_PATH).filter_items(items, min_score=min_score)
 
 
 class GovSourcesTests(unittest.TestCase):
@@ -39,13 +46,13 @@ class GovSourcesTests(unittest.TestCase):
         ]
 
         with patch.object(GovService, "_get_json", return_value=prints_payload):
-            prints = gov_router.get_sejm_prints(days=7)
+            prints = _filtered(self.service.get_sejm_prints(days=7))
         self.assertEqual(len(prints), 1)
         self.assertEqual(prints[0]["number"], "101")
         self.assertIn("druk.xsp?nr=101", prints[0]["url"])
 
         with patch.object(GovService, "_get_json", return_value=processes_payload):
-            processes = gov_router.get_sejm_processes(days=7)
+            processes = _filtered(self.service.get_sejm_processes(days=7))
         self.assertEqual(len(processes), 1)
         self.assertIn("dziennik_ustaw", processes[0]["links"])
 
@@ -70,7 +77,7 @@ class GovSourcesTests(unittest.TestCase):
         </body></html>
         """
         with patch.object(GovService, "_get_text", return_value=rcl_html):
-            res = gov_router.get_rcl_projects()
+            res = _filtered(self.service.get_rcl_projects())
 
         self.assertEqual(len(res), 1)
         self.assertEqual(res[0]["url"], "https://legislacja.rcl.gov.pl/projekt/12345")
@@ -90,8 +97,8 @@ class GovSourcesTests(unittest.TestCase):
         </body></html>
         """
         with patch.object(GovService, "_get_text", return_value=gov_html):
-            rpp_all = gov_router.get_rpp_news(min_score=0)
-            zdrowie_filtered = gov_router.get_zdrowie_news(min_score=4)
+            rpp_all = _filtered(self.service.get_rpp_news(), min_score=0)
+            zdrowie_filtered = _filtered(self.service.get_zdrowie_news(), min_score=4)
 
         self.assertEqual(len(rpp_all), 2)
         self.assertEqual(rpp_all[0]["source"], "rpp")
@@ -161,21 +168,21 @@ class GovSourcesTests(unittest.TestCase):
         }
 
         with patch.object(GovService, "_get_text", return_value=rpo_html):
-            self.assertEqual(len(gov_router.get_rpo_news()), 1)
+            self.assertEqual(len(_filtered(self.service.get_rpo_news())), 1)
 
         with patch.object(GovService, "_get_text", return_value=bon_html):
-            self.assertEqual(len(gov_router.get_bon_news()), 1)
+            self.assertEqual(len(_filtered(self.service.get_bon_news())), 1)
 
         with patch.object(GovService, "_get_text", return_value=senat_html):
-            self.assertEqual(len(gov_router.get_senat_prints()), 1)
+            self.assertEqual(len(_filtered(self.service.get_senat_prints())), 1)
 
         with patch.object(GovService, "_get_text", return_value=eurlex_xml):
-            eu = gov_router.get_eurlex_rss(days=7)
+            eu = _filtered(self.service.get_eurlex_rss(days=7))
             self.assertEqual(len(eu), 1)
             self.assertIn("schizophrenia", eu[0]["matched_keywords"])
 
         with patch.object(GovService, "_get_json", return_value=dane_gov_json):
-            ds = gov_router.get_dane_gov_datasets(query="psychiatria")
+            ds = _filtered(self.service.get_dane_gov_datasets(query="psychiatria"))
             self.assertEqual(len(ds), 1)
             self.assertIn("42,rejestr-szpitali-psychiatrycznych", ds[0]["url"])
 
@@ -202,10 +209,10 @@ class GovSourcesTests(unittest.TestCase):
             temp_state = Path(tmpdir) / "seen_state.json"
             with (
                 patch.object(GovService, "collect_news", return_value=fake_collected),
-                patch.object(gov_router, "SEEN_STATE_PATH", temp_state),
+                patch.object(main, "SEEN_STATE_PATH", temp_state),
             ):
-                first = gov_router.get_digest(days=7, only_new=True, sources="rcl,sejm_prints,senat")
-                second = gov_router.get_digest(days=7, only_new=True, sources="rcl,sejm_prints,senat")
+                first = collect_digest(days=7, only_new=True)
+                second = collect_digest(days=7, only_new=True)
 
         self.assertEqual(first["count"], 1)
         self.assertEqual(first["errors"], {"senat": "timeout"})

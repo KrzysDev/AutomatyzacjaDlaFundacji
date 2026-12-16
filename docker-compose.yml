@@ -1,0 +1,29 @@
+# Jedna komenda:  docker compose up --build
+# Wymaga pliku .env z BREVO_SMTP_KEY (patrz .env.example) — bez niego serwer
+# działa, ale wysyłka maili będzie zgłaszana w logach jako błąd.
+# Interwał maili i adresat zmienisz w .env (EMAIL_INTERVAL_HOURS, EMAIL_RECIPIENT).
+# Port hosta można zmienić:  PORT=8080 docker compose up --build
+
+services:
+  fundacjaautomatyzacja:
+    build: .
+    image: fundacjaautomatyzacja:latest
+    container_name: fundacjaautomatyzacja
+    ports:
+      - "${PORT:-8000}:8000"
+    environment:
+      FUNDACJA_DATA_DIR: /app/data
+      BREVO_SMTP_KEY: ${BREVO_SMTP_KEY:-}
+      EMAIL_RECIPIENT: ${EMAIL_RECIPIENT:-krzysztof.sokolowski.biz@gmail.com}
+      EMAIL_INTERVAL_HOURS: ${EMAIL_INTERVAL_HOURS:-24}
+      DIGEST_DAYS: ${DIGEST_DAYS:-7}
+      DIGEST_MIN_SCORE: ${DIGEST_MIN_SCORE:-4}
+    volumes:
+      # Stan aplikacji (zdrowie_state.json, seen_state.json) przeżywa
+      # przebudowę kontenera. Przy pierwszym uruchomieniu Docker kopiuje
+      # do wolumenu pliki z obrazu (m.in. keywords.json).
+      - fundacja-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  fundacja-data:

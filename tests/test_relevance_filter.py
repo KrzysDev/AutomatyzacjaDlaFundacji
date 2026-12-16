@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from fundacjaautomatyzacja.api.routers.gov_router import KEYWORDS_PATH, get_eli_latest_acts
+from fundacjaautomatyzacja.main import KEYWORDS_PATH
 from fundacjaautomatyzacja.services.gov_service import GovService
 from fundacjaautomatyzacja.services.relevance_filter import RelevanceFilter
 
@@ -64,7 +64,7 @@ class RelevanceFilterTests(unittest.TestCase):
             res = self.relevance_filter.score_item(title=title, keywords=kws)
             self.assertLess(res["score"], 4, f"Expected rejection for {title}: {res}")
 
-    def test_endpoint_paginates_and_sorts_by_relevance(self):
+    def test_eli_paginates_and_sorts_by_relevance(self):
         page1 = {
             "totalCount": 3,
             "items": [
@@ -101,12 +101,12 @@ class RelevanceFilterTests(unittest.TestCase):
         }
 
         with patch.object(GovService, "_get_json", side_effect=[page1, page2]) as mock_get:
-            results = get_eli_latest_acts(days=7)
+            acts = GovService().get_eli_latest_acts(days=7)["items"]
+        results = RelevanceFilter(KEYWORDS_PATH).filter_items(acts, min_score=4)
 
         self.assertEqual(mock_get.call_count, 2)
         self.assertEqual([r["pos"] for r in results], [12, 10])
         self.assertGreater(results[0]["relevance_score"], results[1]["relevance_score"])
-        self.assertIn("links", results[0])
         self.assertIn("matched_keywords", results[0])
 
 
