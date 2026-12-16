@@ -1,0 +1,989 @@
+================================================================================
+  ŹRÓDŁA DO MONITORINGU: SCHIZOFRENIA, ZDROWIE PSYCHICZNE, NIEPEŁNOSPRAWNOŚĆ,
+  GRANTY DLA FUNDACJI
+  Wersja robocza z dnia 09.12.2026
+================================================================================
+
+JAK CZYTAĆ TEN PLIK
+-------------------
+CZĘŚĆ 1  - Długa lista źródeł (adresy, kategoria, co monitorować)
+CZĘŚĆ 2  - Które źródła mają RSS lub API (z oceną, jak pewna jest informacja)
+CZĘŚĆ 3  - Jak szybko sprawdzić resztę (metoda + skrypt)
+CZĘŚĆ 4  - Przykładowy kod: RSS, pobieranie artykułów, API Sejmu, PubMed,
+           ClinicalTrials.gov, deduplikacja, streszczenia, mail
+CZĘŚĆ 5  - Słowa kluczowe (PL i EN) do filtrowania
+CZĘŚĆ 6  - Tematy, które warto obserwować teraz
+
+OCENA PEWNOŚCI (używana w całym pliku)
+--------------------------------------
+[POTWIERDZONE]  - znalazłem dokumentację lub stronę producenta podczas
+                  researchu w tej sesji.
+[CZĘŚCIOWO]     - są przesłanki (np. link RSS w stopce, wzmianka w dokumencie),
+                  ale nie widziałem samego adresu kanału.
+[Z PAMIĘCI]     - wiem to z ogólnej wiedzy, ale NIE sprawdziłem. Traktuj jako
+                  hipotezę i zweryfikuj skryptem z części 3.
+[NIEZNANE]      - nie wiem, czy RSS/API istnieje.
+
+UWAGA: adresy URL podstron zmieniają się często (zwłaszcza na gov.pl).
+Dlatego lista podaje głównie adresy stron głównych i sekcji, które widziałem
+w wynikach wyszukiwania. Nie zgaduj dokładnych ścieżek, tylko uruchom skrypt
+z części 3.
+
+UWAGA MEDYCZNA: system ma tylko zbierać i streszczać informacje ze źródłem
+i linkiem. Nie interpretuje badań i nie doradza w leczeniu.
+
+
+================================================================================
+CZĘŚĆ 1. LISTA ŹRÓDEŁ
+================================================================================
+
+--------------------------------------------------------------------------------
+A. PRAWO I LEGISLACJA
+--------------------------------------------------------------------------------
+
+[A01] ELI API Sejmu: Dziennik Ustaw i Monitor Polski
+      URL:  https://api.sejm.gov.pl/eli
+      Dok.: https://api.sejm.gov.pl/eli.html
+            https://api.sejm.gov.pl/eli/openapi/
+      Co:   nowe ustawy, rozporządzenia, obwieszczenia, metadane i teksty
+            aktów (PDF, czasem HTML)
+      Dla kogo: prawo dotyczące zdrowia psychicznego, niepełnosprawności,
+                orzecznictwa, świadczeń
+
+[A02] API Sejmu: druki sejmowe i procesy legislacyjne
+      URL:  https://api.sejm.gov.pl (wzorzec: /sejm/term{N}/prints,
+            /sejm/term{N}/processes)
+      Co:   projekty ustaw jeszcze w trakcie prac, przebieg procesu
+      Uwaga: w dokumentacji widziałem przykłady dla kadencji 9. Obecna
+             kadencja Sejmu to prawdopodobnie 10 (term10), sprawdź w
+             dokumentacji.
+
+[A03] ELI i ISAP (przeglądarki aktów prawnych)
+      URL:  https://eli.gov.pl
+            https://isap.sejm.gov.pl
+      Co:   to samo co A01 w formie strony WWW (do ręcznego sprawdzania)
+
+[A04] Dziennik Ustaw (portal)
+      URL:  https://dziennikustaw.gov.pl
+      Co:   oficjalne ogłoszenia aktów; dla programu lepsze jest API (A01)
+
+[A05] Rządowe Centrum Legislacji
+      URL:  https://legislacja.gov.pl
+      Co:   projekty ustaw i rozporządzeń na wczesnym etapie, konsultacje
+            publiczne (tu najwcześniej zobaczysz zmiany)
+      Priorytet: WYSOKI (np. nowelizacja ustawy o ochronie zdrowia
+                 psychicznego, rozporządzenia o programach wsparcia)
+
+[A06] Senat RP
+      URL:  https://www.senat.gov.pl
+      Co:   prace nad ustawami po uchwaleniu przez Sejm
+
+[A07] EUR-Lex (prawo UE)
+      URL:  https://eur-lex.europa.eu
+      Co:   dyrektywy, rozporządzenia UE dot. zdrowia, niepełnosprawności,
+            dostępności; zapisane wyszukiwania można dostać jako RSS
+
+[A08] Rzecznik Praw Obywatelskich
+      URL:  https://bip.brpo.gov.pl (BIP RPO)
+            oraz strona główna RPO (wyszukaj "Rzecznik Praw Obywatelskich";
+            dokładny adres nie jest mi pewny)
+      Co:   opinie RPO do projektów ustaw (np. o ochronie zdrowia
+            psychicznego), wystąpienia, sprawy osób z niepełnosprawnościami
+
+[A09] Rzecznik Praw Pacjenta
+      URL:  podstrona na gov.pl (wyszukaj "Rzecznik Praw Pacjenta")
+      Co:   stanowiska, komunikaty, prawa pacjentów psychiatrycznych
+
+[A10] Pełnomocnik Rządu ds. Osób Niepełnosprawnych
+      URL:  podstrona na gov.pl (wyszukaj nazwę urzędu)
+      Co:   projekty, programy, komunikaty o wsparciu osób
+            z niepełnosprawnościami
+
+[A11] Portal Danych Publicznych (dane.gov.pl)
+      URL:  https://dane.gov.pl
+      Co:   otwarte zbiory danych (m.in. rejestry), część z API
+      Uwaga: dobre źródło danych uzupełniających, nie newsów.
+
+
+--------------------------------------------------------------------------------
+B. ZDROWIE, LEKI, REFUNDACJA, SYSTEM OCHRONY ZDROWIA
+--------------------------------------------------------------------------------
+
+[B01] Ministerstwo Zdrowia (gov.pl)
+      URL:  https://www.gov.pl/web/zdrowie
+      Sekcje widziane w wynikach: /komunikaty1 (komunikaty),
+            /aktualnosci3 (aktualności), /leki (leki i refundacja),
+            /wytyczne (wytyczne)
+      Co:   komunikaty, projekty, programy, refundacja, nabory, konkursy
+      Priorytet: WYSOKI
+
+[B02] Rada ds. Zdrowia Psychicznego przy MZ
+      URL:  podstrona w serwisie MZ (wyszukaj nazwę)
+      Co:   założenia reform, model Centrów Zdrowia Psychicznego
+
+[B03] Narodowy Fundusz Zdrowia
+      URL:  https://www.nfz.gov.pl
+      Co:   zarządzenia Prezesa NFZ, zmiany w programach, ogłoszenia
+            konkursów na świadczenia psychiatryczne, komunikaty
+
+[B04] Urząd Rejestracji Produktów Leczniczych (URPL)
+      URL:  https://www.urpl.gov.pl
+      Co:   rejestr produktów leczniczych, komunikaty o bezpieczeństwie,
+            nowe dopuszczenia
+
+[B05] Agencja Oceny Technologii Medycznych i Taryfikacji (AOTMiT)
+      URL:  https://www.aotmit.gov.pl
+      Co:   oceny nowych leków i terapii, rekomendacje dla refundacji
+      Priorytet: WYSOKI (tu widać, jakie leki mają szansę na refundację)
+
+[B06] Główny Inspektorat Farmaceutyczny
+      URL:  https://www.gov.pl/web/gif
+      Co:   wycofania i wstrzymania leków z obrotu, komunikaty
+
+[B07] Centrum e-Zdrowia (CeZ)
+      URL:  https://cez.gov.pl
+      Co:   e-recepty, e-skierowania, zmiany systemowe
+
+[B08] NIZP PZH-PIB (Narodowy Instytut Zdrowia Publicznego)
+      URL:  https://www.pzh.gov.pl
+      Co:   raporty zdrowotne, dane epidemiologiczne
+
+[B09] ZUS (orzecznictwo, renty)
+      URL:  https://www.zus.pl
+      Co:   zmiany w rentach, orzekaniu, świadczeniach
+      Uwaga: słabo powiązane ze schizofrenią wprost, ale ważne dla podopiecznych
+             fundacji.
+
+
+--------------------------------------------------------------------------------
+C. BADANIA NAUKOWE I LECZENIE
+--------------------------------------------------------------------------------
+
+[C01] PubMed
+      URL:  https://pubmed.ncbi.nlm.nih.gov
+      API:  https://eutils.ncbi.nlm.nih.gov/entrez/eutils/
+      Co:   nowe publikacje o schizofrenii (zapytania zapisane jako RSS)
+      Priorytet: WYSOKI
+
+[C02] ClinicalTrials.gov
+      URL:  https://clinicaltrials.gov
+      API:  https://clinicaltrials.gov/api/v2/studies
+      Co:   nowe i aktualizowane badania kliniczne (rekrutacja, fazy, leki)
+      Priorytet: WYSOKI
+
+[C03] Europe PMC
+      URL:  https://europepmc.org
+      Co:   publikacje + preprinty, ma własne REST API
+      Status API: [Z PAMIĘCI]
+
+[C04] OpenAlex
+      URL:  https://openalex.org (API: https://api.openalex.org)
+      Co:   metadane publikacji, otwarte API
+      Status API: [Z PAMIĘCI]
+
+[C05] medRxiv / bioRxiv (preprinty)
+      URL:  https://www.medrxiv.org
+      API:  https://api.biorxiv.org
+      Co:   preprinty (UWAGA: niezrecenzowane, oznaczaj to w streszczeniach)
+      Status: [Z PAMIĘCI]
+
+[C06] European Medicines Agency (EMA)
+      URL:  https://www.ema.europa.eu
+      RSS:  https://www.ema.europa.eu/news-event/rss-feeds (lista kanałów)
+      Co:   nowe zatwierdzenia leków w UE, opinie CHMP/PRAC, komunikaty
+            o bezpieczeństwie
+      Priorytet: WYSOKI
+
+[C07] FDA (USA)
+      URL:  https://www.fda.gov
+      API:  https://api.fda.gov (openFDA)
+      Co:   nowe zatwierdzenia leków, komunikaty bezpieczeństwa
+      Status: [Z PAMIĘCI]
+
+[C08] Światowa Organizacja Zdrowia (WHO)
+      URL:  https://www.who.int
+      Co:   raporty o zdrowiu psychicznym, wytyczne
+      Status RSS: [Z PAMIĘCI] (WHO publikuje listę kanałów RSS)
+
+[C09] NIMH (National Institute of Mental Health)
+      URL:  https://www.nimh.nih.gov
+      Co:   badania, aktualności o schizofrenii i psychozach
+      Status RSS: [NIEZNANE]
+
+[C10] Cochrane Library
+      URL:  https://www.cochranelibrary.com
+      Co:   przeglądy systematyczne (np. o lekach przeciwpsychotycznych)
+      Status RSS: [Z PAMIĘCI]
+
+[C11] Czasopisma naukowe (psychiatria, schizofrenia):
+      - The Lancet Psychiatry   https://www.thelancet.com/journals/lanpsy
+        RSS: [POTWIERDZONE] (znajduje się w katalogach kanałów RSS)
+      - npj Schizophrenia       https://www.nature.com/npjschz
+        RSS: [Z PAMIĘCI] (czasopisma Nature zwykle mają RSS)
+      - Schizophrenia Bulletin  https://academic.oup.com/schizophreniabulletin
+        RSS: [Z PAMIĘCI]
+      - Schizophrenia Research  (Elsevier / ScienceDirect)
+        RSS: [Z PAMIĘCI]
+      - JAMA Psychiatry         https://jamanetwork.com
+        RSS: [Z PAMIĘCI]
+      - World Psychiatry        (Wiley)
+        RSS: [Z PAMIĘCI]
+      - Psychiatria Polska      https://psychiatriapolska.pl
+        RSS: [NIEZNANE]
+      - Frontiers in Psychiatry (Frontiers)
+        RSS: [Z PAMIĘCI] (Frontiers in Psychology widziałem w katalogu RSS)
+
+[C12] Instytut Psychiatrii i Neurologii (IPiN)
+      URL:  https://www.ipin.edu.pl
+      Co:   aktualności, badania, konferencje, wytyczne
+
+[C13] Polskie Towarzystwo Psychiatryczne
+      URL:  [do ustalenia wyszukiwarką; adres nie jest mi pewny]
+      Co:   rekomendacje leczenia, konferencje, stanowiska
+
+[C14] Portal Medycyna Praktyczna: psychiatria
+      URL:  https://www.mp.pl/pacjent/psychiatria/aktualnosci
+            https://www.mp.pl/psychiatria/aktualnosci
+      Co:   artykuły i aktualności z psychiatrii (też wytyczne)
+
+[C15] CORDIS (projekty badawcze UE)
+      URL:  https://cordis.europa.eu
+      Co:   projekty Horyzontu Europa dot. zdrowia psychicznego
+      Status API/RSS: [NIEZNANE]
+
+
+--------------------------------------------------------------------------------
+D. GRANTY, DOTACJE, KONKURSY DLA ORGANIZACJI POZARZĄDOWYCH
+--------------------------------------------------------------------------------
+
+[D01] Narodowy Instytut Wolności: FIO i inne programy
+      URL:  https://niw.gov.pl/nasze-programy/
+      Co:   nabory FIO, programy dla NGO
+      Priorytet: WYSOKI
+
+[D02] PFRON: współpraca z organizacjami pozarządowymi
+      URL:  https://www.pfron.org.pl/o-funduszu/projekty/wspolpraca-z-organizacjami-pozarzadowymi/
+            https://www.pfron.org.pl
+      Co:   programy i nabory dla organizacji działających na rzecz osób
+            z niepełnosprawnościami
+      Priorytet: WYSOKI
+
+[D03] Ministerstwo Rodziny, Pracy i Polityki Społecznej: konkursy
+      URL:  https://www.gov.pl/web/rodzina/konkursy
+      Co:   otwarte konkursy ofert dla NGO
+
+[D04] Departament Pożytku Publicznego (gov.pl)
+      URL:  https://www.gov.pl/web/pozytek
+      Co:   aktualności o FIO, wolontariacie, ustawie o pożytku publicznym
+
+[D05] ngo.pl (serwis dla organizacji) i fundusze.ngo.pl
+      URL:  https://www.ngo.pl
+            https://fundusze.ngo.pl
+      Co:   zbiorcze informacje o konkursach i dotacjach, newsy dla NGO
+      Priorytet: WYSOKI (agreguje wiele źródeł)
+
+[D06] Portal Funduszy Europejskich
+      URL:  https://www.funduszeeuropejskie.gov.pl
+      Co:   harmonogramy i nabory w programach krajowych i regionalnych
+
+[D07] Fundusze Europejskie, programy regionalne
+      URL:  strona programu regionalnego właściwego dla siedziby fundacji
+            (np. dla Mazowsza: wyszukaj "Fundusze Europejskie dla
+            Mazowsza")
+      Co:   nabory regionalne
+      Uwaga: dopasuj do województwa fundacji Moniki.
+
+[D08] EU Funding & Tenders Portal (Horizon Europe, EU4Health, CERV, Erasmus+)
+      URL:  https://ec.europa.eu/info/funding-tenders/opportunities/portal
+      Co:   konkursy unijne, w tym zdrowie psychiczne
+      Status API: [POTWIERDZONE] (publiczne wyszukiwanie, dostęp
+                  anonimowy do odczytu; patrz część 2)
+
+[D09] Fundusze EOG i Norweskie
+      URL:  https://www.eog.gov.pl
+      Co:   nabory programów, w tym "Zdrowie" i programy społeczne
+            (widziałem w wynikach program "Zdrowie" prowadzony przez MZ
+            jako Operatora)
+
+[D10] Samorządy: konkursy ofert dla NGO (wojewódzkie, powiatowe, gminne)
+      URL:  BIP urzędu marszałkowskiego, starostwa, urzędu miasta
+      Co:   lokalne konkursy ofert (zadania publiczne)
+      Uwaga: zwykle bez RSS, strony BIP różnią się układem. Zacznij od 3-5
+             najważniejszych dla fundacji.
+
+[D11] Fundacje prywatne i korporacyjne (granty niezależne od państwa)
+      - Fundacja im. Stefana Batorego   https://www.batory.org.pl
+      - Fundacja Orange                  https://fundacja.orange.pl
+      - Polsko-Amerykańska Fundacja Wolności  https://www.pafw.pl
+      - fundacje banków, ubezpieczycieli i firm farmaceutycznych
+        (do uzupełnienia razem z fundacją Moniki)
+      Status RSS: [NIEZNANE] dla wszystkich
+
+[D12] Fundusz Solidarnościowy, programy PFRON (np. wyrównywanie różnic
+      między regionami)
+      URL:  przez stronę PFRON (D02)
+      Co:   programy skierowane do osób z niepełnosprawnościami i ich
+            organizacji
+
+
+--------------------------------------------------------------------------------
+E. NEWSY BRANŻOWE I MEDIA
+--------------------------------------------------------------------------------
+
+[E01] Rynek Zdrowia          https://www.rynekzdrowia.pl
+[E02] Termedia               https://www.termedia.pl
+[E03] Medexpress             https://www.medexpress.pl
+[E04] Puls Medycyny          https://www.pulsmedycyny.pl
+[E05] Gazeta Lekarska        https://www.gazetalekarska.pl
+[E06] Nauka w Polsce (PAP)   https://naukawpolsce.pl
+[E07] INFOR: zdrowie psychiczne   https://www.infor.pl/tematy/zdrowie-psychiczne/
+      (w stopce serwisów INFOR, np. forsal.pl, widziałem link RSS)
+[E08] Gazeta Prawna: zdrowie psychiczne
+      https://www.gazetaprawna.pl/tagi/zdrowie-psychiczne
+[E09] Medycyna Praktyczna: patrz C14
+
+
+--------------------------------------------------------------------------------
+F. ORGANIZACJE I BAZY (DO REACHOUTÓW I MAPOWANIA ŚRODOWISKA)
+--------------------------------------------------------------------------------
+
+[F01] Baza organizacji pozarządowych ngo.pl
+      URL:  https://bazy.ngo.pl
+      Co:   wyszukiwarka fundacji i stowarzyszeń (tu zbudujesz listę
+            organizacji do kontaktu)
+      Status: [Z PAMIĘCI]
+
+[F02] Otwarte API KRS (Ministerstwo Sprawiedliwości)
+      URL:  https://api-krs.ms.gov.pl
+      Co:   dane z Krajowego Rejestru Sądowego (fundacje, stowarzyszenia,
+            adresy, cele statutowe)
+      Status API: [Z PAMIĘCI] (sprawdź dokumentację przed użyciem)
+
+[F03] Mental Health Europe          https://www.mhe-sme.org
+[F04] EUFAMI (rodziny osób z chorobami psychicznymi)  https://www.eufami.org
+      Status adresów i RSS: [NIEZNANE], to organizacje do obserwowania
+      i ewentualnego kontaktu.
+
+[F05] Lista organizacji, które Monika już zna i obserwuje
+      Do uzupełnienia po rozmowie (to będzie najcenniejszy zestaw).
+
+
+================================================================================
+CZĘŚĆ 2. KTÓRE ŹRÓDŁA MAJĄ RSS LUB API
+================================================================================
+
+Legenda: TAK / NIE / ? (nie wiem). Pewność wg skali z początku pliku.
+
+--- Źródła z potwierdzonym dostępem programistycznym ---------------------------
+
+[A01] ELI API Sejmu (Dz.U., M.P.)
+      API: TAK (JSON, bez klucza w przykładach z dokumentacji)
+      RSS: ?
+      Pewność: [POTWIERDZONE]
+      Jak: lista dzienników /eli/acts, lista aktów w roku
+           /eli/acts/{DU|MP}/{rok}, szczegóły /eli/acts/DU/2020/1,
+           PDF /eli/acts/DU/2020/1/text.pdf. Jest też endpoint
+           /eli/acts/search (m.in. po datach) i definicja OpenAPI.
+
+[A02] API Sejmu (druki, procesy)
+      API: TAK (wzorzec adresów /sejm/term9/prints/{nr},
+           /sejm/term9/processes/{nr} widziany w odpowiedziach API)
+      Pewność: [POTWIERDZONE] co do istnienia, [Z PAMIĘCI] co do
+               szczegółów i numeru bieżącej kadencji
+
+[C01] PubMed
+      RSS: TAK (przycisk "Create RSS" po wykonaniu wyszukiwania; nie
+           wymaga konta)
+      API: TAK (E-utilities: esearch, esummary, efetch)
+      Pewność: [POTWIERDZONE]
+      Uwaga: NLM ma też własny kanał newsów, np.
+             https://www.nlm.nih.gov/rss/auto/PubMedNews.rss
+             (dobry do testów kodu).
+
+[C02] ClinicalTrials.gov
+      API: TAK (REST API v2, JSON, bez uwierzytelniania do odczytu,
+           parametr query.cond itd.)
+      RSS: ?
+      Pewność: [POTWIERDZONE]
+      Uwaga: stare API ("classic") zostało wycofane w 2024, używaj v2.
+             Wyciąganie danych przez scraping strony nie działa dobrze
+             (strona to aplikacja SPA), używaj API.
+
+[C06] EMA
+      RSS: TAK (strona z listą kanałów, także kanały dla poszczególnych
+           leków dopuszczonych centralnie)
+      API: ?
+      Pewność: [POTWIERDZONE] (RSS)
+
+[D08] EU Funding & Tenders Portal
+      API: TAK, publiczne API wyszukiwania (anonimowy odczyt otwartych
+           i zapowiadanych konkursów)
+      RSS: ?
+      Pewność: [POTWIERDZONE] w źródłach wtórnych (opisy i narzędzia
+               firm trzecich), oficjalnej dokumentacji nie czytałem
+               szczegółowo.
+      Uwaga: znane ograniczenie to brak pełnego opisu tematu w wynikach
+             wyszukiwania. Formaty i parametry mogą się zmieniać, więc
+             zacznij od sprawdzenia, jak dokładnie wywołuje je sama strona
+             portalu (narzędzia deweloperskie przeglądarki, zakładka Network).
+
+--- Źródła, gdzie są przesłanki ------------------------------------------------
+
+[C11] The Lancet Psychiatry
+      RSS: TAK
+      Pewność: [POTWIERDZONE] (kanał jest w katalogach), dokładny adres
+               pobierz ze strony czasopisma (ikona RSS).
+
+[B07] Centrum e-Zdrowia (cez.gov.pl)
+      RSS: PRAWDOPODOBNIE (wzmianka "RSS" w dokumencie opisującym
+           architekturę serwisu)
+      Pewność: [CZĘŚCIOWO]
+
+[E07] INFOR / forsal.pl
+      RSS: PRAWDOPODOBNIE (link "RSS" w stopce)
+      Pewność: [CZĘŚCIOWO]
+
+[B06] GIF
+      RSS: dawna strona miała zakładkę "Kanały RSS". Obecnie GIF działa
+           na gov.pl, więc sprawdź ponownie.
+      Pewność: [CZĘŚCIOWO]
+
+--- Źródła, gdzie wiem to z pamięci, ale nie sprawdzałem -------------------------
+
+[C03] Europe PMC            API: TAK (REST)           [Z PAMIĘCI]
+[C04] OpenAlex              API: TAK (REST, otwarte)  [Z PAMIĘCI]
+[C05] medRxiv/bioRxiv       API: TAK, RSS: TAK        [Z PAMIĘCI]
+[C07] FDA / openFDA         API: TAK, RSS: TAK        [Z PAMIĘCI]
+[C08] WHO                   RSS: TAK                  [Z PAMIĘCI]
+[C10] Cochrane              RSS: TAK                  [Z PAMIĘCI]
+[A07] EUR-Lex               RSS: TAK (z zapisanych wyszukiwań) [Z PAMIĘCI]
+[A11] dane.gov.pl           API: TAK                  [Z PAMIĘCI]
+[F02] API KRS               API: TAK                  [Z PAMIĘCI]
+[C11] npj Schizophrenia, Schizophrenia Bulletin, Schizophrenia Research,
+      JAMA Psychiatry, World Psychiatry, Frontiers in Psychiatry
+                            RSS: ZAZWYCZAJ TAK        [Z PAMIĘCI]
+[E01]-[E06] media branżowe  RSS: CZĘSTO TAK           [Z PAMIĘCI]
+
+--- Źródła, o których nie wiem (sprawdź skryptem z części 3) ---------------------
+
+gov.pl (MZ, MRPiPS, Pozytek, Pełnomocnik...), NFZ, URPL, AOTMiT, PFRON, NIW/FIO,
+ngo.pl i fundusze.ngo.pl, funduszeeuropejskie.gov.pl, EOG, RCL, Senat, RPO,
+Rzecznik Praw Pacjenta, IPiN, PTP, ZUS, PZH, wszystkie BIP-y samorządów,
+fundacje prywatne.
+
+Wskazówka: ogólnie największa szansa na API jest przy instytucjach
+międzynarodowych i bazach naukowych. Polskie urzędy rzadziej mają dobre
+RSS, ale często mają kanały w serwisie gov.pl lub newslettery e-mail. Jeśli
+źródło nie ma ani RSS, ani API, są dwie opcje: (1) zapisz się na newsletter
+i odbieraj go na osobnej skrzynce, którą Twój program czyta, (2) monitoruj
+zmiany strony (scraping, patrz część 3).
+
+
+================================================================================
+CZĘŚĆ 3. JAK SZYBKO SPRAWDZIĆ RESZTĘ ŹRÓDEŁ
+================================================================================
+
+RĘCZNIE (30 sekund na stronę):
+  1. Otwórz stronę, naciśnij Ctrl+U (kod źródłowy), wyszukaj frazy:
+     "rss", "atom", "feed", "application/rss+xml".
+  2. Spróbuj dopisać do adresu: /rss, /feed, /rss.xml, /atom.xml
+  3. Poszukaj ikony RSS lub podstrony "Kanały RSS" w stopce.
+  4. Sprawdź, czy strona ma newsletter (alternatywa).
+
+AUTOMATYCZNIE: skrypt detect_rss.py poniżej.
+
+Zapisz listę źródeł w pliku sources.csv:
+
+  nazwa,url,kategoria
+  AOTMiT,https://www.aotmit.gov.pl,leki
+  PFRON,https://www.pfron.org.pl,granty
+  NFZ,https://www.nfz.gov.pl,system
+  ...
+
+--- detect_rss.py -------------------------------------------------------------
+
+# pip install requests beautifulsoup4 feedparser
+import csv
+import sys
+from urllib.parse import urljoin, urlparse
+
+import feedparser
+import requests
+from bs4 import BeautifulSoup
+
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (compatible; MonitorBot/0.1; kontakt: twoj@email.pl)"
+}
+COMMON_PATHS = ["/rss", "/rss.xml", "/feed", "/feed/", "/atom.xml", "/index.xml"]
+
+
+def find_feeds(url):
+    candidates = []
+    try:
+        resp = requests.get(url, headers=HEADERS, timeout=20)
+        resp.raise_for_status()
+    except Exception as exc:
+        return [], f"BŁĄD POBIERANIA: {exc}"
+
+    soup = BeautifulSoup(resp.text, "html.parser")
+
+    # 1) oficjalne deklaracje w <head>
+    for link in soup.find_all("link", rel=lambda v: v and "alternate" in v):
+        t = (link.get("type") or "").lower()
+        if "rss" in t or "atom" in t:
+            candidates.append(urljoin(url, link.get("href")))
+
+    # 2) linki w treści zawierające "rss" lub "feed"
+    for a in soup.find_all("a", href=True):
+        href = a["href"].lower()
+        if "rss" in href or "feed" in href:
+            candidates.append(urljoin(url, a["href"]))
+
+    # 3) typowe ścieżki
+    parsed = urlparse(url)
+    base = f"{parsed.scheme}://{parsed.netloc}"
+    for path in COMMON_PATHS:
+        candidates.append(base + path)
+
+    # walidacja: kanał jest prawdziwy, jeśli zawiera wpisy
+    valid = []
+    for cand in dict.fromkeys(candidates):  # unikalne, z zachowaniem kolejności
+        parsed_feed = feedparser.parse(cand, request_headers=HEADERS)
+        if parsed_feed.entries:
+            valid.append((cand, len(parsed_feed.entries)))
+    return valid, "OK"
+
+
+if __name__ == "__main__":
+    path = sys.argv[1] if len(sys.argv) > 1 else "sources.csv"
+    with open(path, newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            feeds, status = find_feeds(row["url"])
+            print(f"\n{row['nazwa']} ({row['url']}) [{status}]")
+            if feeds:
+                for feed_url, n in feeds:
+                    print(f"   RSS: {feed_url}  (wpisów: {n})")
+            else:
+                print("   brak RSS (sprawdź ręcznie, newsletter lub scraping)")
+
+--- Zasady dobrego zachowania przy pobieraniu stron --------------------------
+  - Sprawdzaj plik robots.txt danej strony.
+  - Odpytuj raz dziennie, nie częściej (nie zakładaj, że serwery urzędów
+    wytrzymają ruch).
+  - Podaj w User-Agent adres kontaktowy.
+  - Cache'uj odpowiedzi i używaj nagłówków ETag / If-Modified-Since, jeśli
+    strona je obsługuje.
+  - NCBI (PubMed) zaleca podanie parametrów "tool" i "email" i ogranicza
+    liczbę zapytań (bez klucza API ok. 3 na sekundę).
+
+
+================================================================================
+CZĘŚĆ 4. PRZYKŁADOWY KOD
+================================================================================
+
+Wszystko w Pythonie 3.10+. Instalacja:
+
+  pip install requests feedparser trafilatura beautifulsoup4 pypdf
+
+--------------------------------------------------------------------------------
+4.1  CZYM JEST RSS (w trzech zdaniach)
+--------------------------------------------------------------------------------
+RSS to plik XML pod stałym adresem, w którym strona publikuje listę ostatnich
+wpisów: tytuł, link, datę, często skrót treści. Twój program pobiera plik raz
+dziennie, porównuje z listą wpisów, które już widział, i przetwarza tylko nowe.
+Pełny tekst artykułu zwykle trzeba pobrać osobno z linku.
+
+--------------------------------------------------------------------------------
+4.2  RSS: wczytanie kanału i pobranie pełnego artykułu (rss_monitor.py)
+--------------------------------------------------------------------------------
+
+import sqlite3
+import time
+
+import feedparser
+import trafilatura
+
+KEYWORDS = [
+    "schizofren", "psychoz", "zdrowia psychicznego", "psychiatr",
+    "niepełnosprawn", "dotacj", "grant", "konkurs ofert", "nabór",
+    "schizophrenia", "psychosis", "antipsychotic",
+]
+
+# (nazwa, url kanału, kategoria)
+FEEDS = [
+    # kanał testowy z research (newsy PubMed od NLM), sprawdza, czy kod działa:
+    ("NLM PubMed News", "https://www.nlm.nih.gov/rss/auto/PubMedNews.rss", "test"),
+    # tu wklej adresy kanałów znalezionych przez detect_rss.py, np.:
+    # ("EMA", "<adres kanału z https://www.ema.europa.eu/news-event/rss-feeds>", "leki"),
+    # ("PubMed: schizofrenia", "<adres z przycisku Create RSS w PubMed>", "badania"),
+]
+
+db = sqlite3.connect("monitor.db")
+db.execute(
+    """CREATE TABLE IF NOT EXISTS items (
+           uid TEXT PRIMARY KEY,
+           source TEXT, category TEXT, title TEXT, url TEXT,
+           published TEXT, text TEXT, summary TEXT, added_at TEXT
+       )"""
+)
+
+
+def already_seen(uid):
+    return db.execute("SELECT 1 FROM items WHERE uid = ?", (uid,)).fetchone() is not None
+
+
+def matches_keywords(text):
+    text = text.lower()
+    return any(k in text for k in KEYWORDS)
+
+
+def fetch_article_text(url):
+    """Pobiera stronę i wyciąga z niej sam tekst artykułu (bez menu, reklam)."""
+    downloaded = trafilatura.fetch_url(url)
+    if not downloaded:
+        return None
+    return trafilatura.extract(
+        downloaded, include_comments=False, include_tables=False, favor_precision=True
+    )
+
+
+def process_feed(name, url, category):
+    parsed = feedparser.parse(url)
+    if parsed.bozo and not parsed.entries:
+        print(f"[{name}] problem z kanałem: {parsed.bozo_exception}")
+        return 0
+
+    new_count = 0
+    for entry in parsed.entries:
+        uid = entry.get("id") or entry.get("link")
+        if not uid or already_seen(uid):
+            continue
+
+        title = entry.get("title", "")
+        snippet = entry.get("summary", "")
+
+        # filtr po słowach kluczowych (dla kanałów ogólnych, np. gov.pl);
+        # kanały tematyczne, np. PubMed "schizophrenia", możesz brać bez filtra
+        if category != "test" and not matches_keywords(f"{title} {snippet}"):
+            db.execute(
+                "INSERT INTO items (uid, source, category, title, url, added_at) "
+                "VALUES (?,?,?,?,?,datetime('now'))",
+                (uid, name, "pominięte", title, entry.get("link")),
+            )
+            continue
+
+        text = fetch_article_text(entry["link"]) or snippet
+        time.sleep(1)  # grzeczność wobec serwera
+
+        db.execute(
+            "INSERT INTO items VALUES (?,?,?,?,?,?,?,?,datetime('now'))",
+            (uid, name, category, title, entry.get("link"),
+             entry.get("published", ""), text, None),
+        )
+        new_count += 1
+    db.commit()
+    return new_count
+
+
+if __name__ == "__main__":
+    for name, url, category in FEEDS:
+        n = process_feed(name, url, category)
+        print(f"[{name}] nowych wpisów: {n}")
+
+Uwagi:
+  - trafilatura wyciąga czysty tekst z większości stron z artykułami. Dla
+    stron ze skomplikowanym układem (np. PDF-y na gov.pl) potrzebujesz
+    osobnego kroku (patrz pypdf poniżej).
+  - Filtr słów kluczowych na tytule i skrócie może coś przegapić. Dla
+    ważnych źródeł lepiej pobrać cały tekst i filtrować po nim.
+
+--------------------------------------------------------------------------------
+4.3  API SEJMU (Dziennik Ustaw): nowe akty prawne z ostatnich dni
+--------------------------------------------------------------------------------
+Endpointy potwierdzone w dokumentacji: lista aktów w roku
+/eli/acts/{wydawca}/{rok} (odpowiedź: {"count": ..., "items": [...]}),
+pojedynczy akt /eli/acts/DU/2020/1, PDF treści /eli/acts/DU/2020/1/text.pdf.
+Pola widoczne w odpowiedzi: ELI, address, announcementDate, changeDate,
+title, publisher, year, position.
+
+import datetime
+import io
+
+import requests
+from pypdf import PdfReader
+
+BASE = "https://api.sejm.gov.pl/eli"
+HEADERS = {"Accept": "application/json"}
+KEYWORDS = ["zdrowia psychicznego", "psychiatr", "niepełnosprawn",
+            "rehabilitacji", "pożytku publicznego", "orzekani"]
+
+
+def recent_acts(publisher="DU", days=14):
+    year = datetime.date.today().year
+    resp = requests.get(f"{BASE}/acts/{publisher}/{year}", headers=HEADERS, timeout=30)
+    resp.raise_for_status()
+    items = resp.json().get("items", [])
+    cutoff = (datetime.date.today() - datetime.timedelta(days=days)).isoformat()
+    return [a for a in items if (a.get("announcementDate") or "") >= cutoff]
+
+
+def relevant(act):
+    title = (act.get("title") or "").lower()
+    return any(k in title for k in KEYWORDS)
+
+
+def act_pdf_text(eli):
+    """eli np. 'DU/2026/123'. Zwraca tekst z PDF aktu."""
+    resp = requests.get(f"{BASE}/acts/{eli}/text.pdf", timeout=60)
+    resp.raise_for_status()
+    reader = PdfReader(io.BytesIO(resp.content))
+    return "\n".join(page.extract_text() or "" for page in reader.pages)
+
+
+if __name__ == "__main__":
+    for act in recent_acts("DU", days=14):
+        if relevant(act):
+            print(act["announcementDate"], act["ELI"], act.get("title"))
+            # text = act_pdf_text(act["ELI"])   # pełny tekst, gdy potrzebny
+
+Uwaga: parametry endpointu /acts/search (m.in. daty) są w definicji OpenAPI
+pod https://api.sejm.gov.pl/eli/openapi/. Ten przykład celowo używa prostej
+listy rocznej i filtruje po tytule, bo tak działa na pewno.
+
+--------------------------------------------------------------------------------
+4.4  PUBMED: nowe publikacje o schizofrenii (E-utilities)
+--------------------------------------------------------------------------------
+
+import requests
+
+EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
+COMMON = {"tool": "fundacja-monitor", "email": "twoj@email.pl"}
+
+
+def pubmed_new(term="schizophrenia[Title/Abstract]", days=7, retmax=50):
+    search = requests.get(
+        f"{EUTILS}/esearch.fcgi",
+        params={**COMMON, "db": "pubmed", "term": term, "reldate": days,
+                "datetype": "edat", "retmax": retmax, "retmode": "json"},
+        timeout=30,
+    ).json()
+    ids = search["esearchresult"]["idlist"]
+    if not ids:
+        return []
+
+    summary = requests.get(
+        f"{EUTILS}/esummary.fcgi",
+        params={**COMMON, "db": "pubmed", "id": ",".join(ids), "retmode": "json"},
+        timeout=30,
+    ).json()["result"]
+
+    return [
+        {
+            "pmid": pmid,
+            "title": summary[pmid].get("title"),
+            "journal": summary[pmid].get("fulljournalname"),
+            "date": summary[pmid].get("pubdate"),
+            "url": f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/",
+        }
+        for pmid in ids
+    ]
+
+
+def pubmed_abstract(pmid):
+    """Abstrakt jako zwykły tekst."""
+    resp = requests.get(
+        f"{EUTILS}/efetch.fcgi",
+        params={**COMMON, "db": "pubmed", "id": pmid,
+                "rettype": "abstract", "retmode": "text"},
+        timeout=30,
+    )
+    return resp.text
+
+
+if __name__ == "__main__":
+    for item in pubmed_new(days=7):
+        print(item["date"], item["title"], item["url"])
+
+Alternatywa bez kodu: w PubMed wpisz zapytanie, kliknij "Create RSS" i dodaj
+wygenerowany adres do listy FEEDS z punktu 4.2.
+
+--------------------------------------------------------------------------------
+4.5  CLINICALTRIALS.GOV (API v2): ostatnio zaktualizowane badania
+--------------------------------------------------------------------------------
+
+import requests
+
+CTG = "https://clinicaltrials.gov/api/v2/studies"
+
+
+def recent_trials(condition="schizophrenia", status="RECRUITING", n=20):
+    params = {
+        "query.cond": condition,
+        "filter.overallStatus": status,
+        "sort": "LastUpdatePostDate:desc",
+        "pageSize": n,
+        "format": "json",
+    }
+    data = requests.get(CTG, params=params, timeout=30).json()
+    out = []
+    for study in data.get("studies", []):
+        p = study["protocolSection"]
+        out.append({
+            "nct": p["identificationModule"]["nctId"],
+            "title": p["identificationModule"].get("briefTitle"),
+            "updated": p["statusModule"].get("lastUpdatePostDateStruct", {}).get("date"),
+            "url": "https://clinicaltrials.gov/study/"
+                   + p["identificationModule"]["nctId"],
+        })
+    return out
+
+
+if __name__ == "__main__":
+    for t in recent_trials():
+        print(t["updated"], t["nct"], t["title"])
+
+Uwaga: nazwy parametrów (query.cond, filter.overallStatus, pageSize) są
+w oficjalnej definicji API v2. Format parametru "sort" sprawdź w swagger:
+https://clinicaltrials.gov/api/v2/swagger.yaml
+
+--------------------------------------------------------------------------------
+4.6  STRESZCZENIA PO POLSKU (LLM) Z ZABEZPIECZENIAMI
+--------------------------------------------------------------------------------
+Zasada: model streszcza i tłumaczy, NIE ocenia i NIE zaleca leczenia. Zawsze
+zapisuj link do źródła i datę.
+
+# pip install anthropic
+import anthropic
+
+client = anthropic.Anthropic()  # klucz w zmiennej środowiskowej ANTHROPIC_API_KEY
+
+SYSTEM = (
+    "Streszczasz materiały dla pracowników fundacji zajmującej się "
+    "schizofrenią. Pisz po polsku, w 2-3 zdaniach, tylko na podstawie "
+    "podanego tekstu. Nie dodawaj informacji spoza tekstu. Nie dawaj "
+    "porad medycznych. Jeśli to preprint lub badanie wstępne, napisz to "
+    "wyraźnie. Jeśli tekst nie dotyczy schizofrenii, zdrowia psychicznego, "
+    "niepełnosprawności ani grantów, odpowiedz dokładnie: POMIŃ."
+)
+
+
+def summarize(title, text, source_url):
+    msg = client.messages.create(
+        model="claude-haiku-5-5",  # sprawdź aktualną nazwę modelu w dokumentacji
+        max_tokens=300,
+        system=SYSTEM,
+        messages=[{
+            "role": "user",
+            "content": f"Tytuł: {title}\nŹródło: {source_url}\n\nTekst:\n{text[:12000]}",
+        }],
+    )
+    return msg.content[0].text.strip()
+
+--------------------------------------------------------------------------------
+4.7  CODZIENNY MAIL Z PODSUMOWANIEM
+--------------------------------------------------------------------------------
+
+import smtplib
+import sqlite3
+from email.message import EmailMessage
+
+SECTIONS = {
+    "prawo": "Prawo i legislacja",
+    "granty": "Granty i dotacje",
+    "badania": "Badania i leczenie",
+    "leki": "Leki i refundacja",
+    "system": "System ochrony zdrowia",
+}
+
+
+def build_digest(db_path="monitor.db"):
+    db = sqlite3.connect(db_path)
+    lines = []
+    for key, label in SECTIONS.items():
+        rows = db.execute(
+            "SELECT title, url, summary FROM items "
+            "WHERE category = ? AND summary IS NOT NULL AND summary != 'POMIŃ' "
+            "AND date(added_at) >= date('now', '-1 day')",
+            (key,),
+        ).fetchall()
+        if rows:
+            lines.append(f"\n== {label} ==")
+            for title, url, summary in rows:
+                lines.append(f"- {title}\n  {summary}\n  {url}")
+    return "\n".join(lines)
+
+
+def send_mail(body, to_addr, smtp_host, smtp_user, smtp_pass):
+    msg = EmailMessage()
+    msg["Subject"] = "Poranny przegląd: zdrowie psychiczne i granty"
+    msg["From"] = smtp_user
+    msg["To"] = to_addr
+    msg.set_content(body or "Dziś brak nowych istotnych informacji.")
+    with smtplib.SMTP_SSL(smtp_host, 465) as server:
+        server.login(smtp_user, smtp_pass)
+        server.send_message(msg)
+
+Uruchamianie codziennie rano: cron na serwerze (np. "0 6 * * *") albo
+zaplanowany workflow w GitHub Actions. Hasła trzymaj w zmiennych
+środowiskowych lub sekretach, nigdy w kodzie.
+
+Kolejność całego potoku:
+  1. detect_rss.py (jednorazowo dla nowych źródeł)
+  2. rss_monitor.py + moduły API (4.3-4.5) zapisują nowe wpisy do SQLite
+  3. summarize() dopisuje streszczenia do wpisów bez streszczenia
+  4. build_digest() + send_mail() wysyłają mail
+
+
+================================================================================
+CZĘŚĆ 5. SŁOWA KLUCZOWE DO FILTROWANIA
+================================================================================
+
+Polskie (używaj rdzeni słów, żeby łapać odmiany):
+  schizofren, psychoz, zaburzeń psychotycznych, choroby psychicznej,
+  ochrony zdrowia psychicznego, zdrowie psychiczne, psychiatr,
+  Centrum Zdrowia Psychicznego, CZP, leki przeciwpsychotyczne,
+  neuroleptyk, klozapin, olanzapin, aripiprazol, rysperydon, kariprazyn,
+  lurazydon, paliperydon, iniekcje o przedłużonym działaniu,
+  objawy negatywne, deinstytucjonalizacja, opieka środowiskowa,
+  zespół leczenia środowiskowego, środowiskowy dom samopomocy,
+  mieszkanie chronione, mieszkanie wspomagane, warsztat terapii zajęciowej,
+  zakład aktywności zawodowej, asystent osobisty osoby niepełnosprawnej,
+  niepełnosprawn, orzeczenie o niepełnosprawności, orzekanie, renta,
+  świadczenie wspierające, rehabilitacja, PFRON, wolontariat,
+  pożytku publicznego, organizacje pozarządowe,
+  dotacj, grant, nabór, konkurs ofert, program, dofinansowanie,
+  FIO, Fundusze Europejskie, EOG, EU4Health, Horyzont Europa
+
+Angielskie:
+  schizophrenia, psychosis, first-episode psychosis, antipsychotic,
+  clozapine, long-acting injectable, negative symptoms,
+  treatment-resistant schizophrenia, mental health reform,
+  community mental health, supported employment, recovery, relapse,
+  call for proposals, grant, funding
+
+Wskazówka: słowa kluczowe traktuj jako pierwszy filtr zgrubny. Ostateczną
+ocenę "czy to ważne dla fundacji" lepiej zostawić modelowi (prompt z 4.6),
+a po tygodniu użytkowania poprawić listę na podstawie tego, co ludzie
+Moniki uznali za zbędne lub przegapione.
+
+
+================================================================================
+CZĘŚĆ 6. TEMATY, KTÓRE WARTO OBSERWOWAĆ TERAZ
+================================================================================
+(Z wyszukiwania w tej sesji. Zweryfikuj w źródłach, to nie jest porada
+prawna ani medyczna.)
+
+  - Reforma psychiatrii i Centra Zdrowia Psychicznego: w mediach pojawiały
+    się informacje o nowym modelu CZP, który ma obowiązywać od 2027 roku,
+    oraz o pracach Rady ds. Zdrowia Psychicznego przy MZ.
+  - Projekt nowelizacji ustawy o ochronie zdrowia psychicznego: w mediach
+    pojawiła się informacja, że projekt skierowano do opiniowania, z opinią
+    RPO i zmianami terminologii (m.in. dotyczącymi pojęcia choroby
+    psychicznej). Śledź RCL (A05) i Sejm (A02).
+  - Ustawa o zawodzie psychoterapeuty: toczy się debata o jej kształcie.
+  - Nabory FIO, PFRON, programów regionalnych i unijnych na rok 2027
+    (harmonogramy zwykle publikuje się pod koniec roku).
+
+================================================================================
+KONIEC PLIKU
+================================================================================

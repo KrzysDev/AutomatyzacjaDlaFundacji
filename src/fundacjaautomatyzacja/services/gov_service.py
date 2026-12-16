@@ -4,6 +4,7 @@ import datetime
 from email.utils import parsedate_to_datetime
 import hashlib
 import json
+import os
 import re
 from pathlib import Path
 from urllib.parse import urljoin
@@ -56,7 +57,14 @@ class GovService:
 
         # Monitorowanie strony MZ
         self.ZDROWIE_URL = "https://www.gov.pl/web/zdrowie/aktualnosci3"
-        self.STATE_PATH = Path(__file__).resolve().parent.parent / "data" / "zdrowie_state.json"
+        # Katalog danych można przenieść poza pakiet (np. wolumen w Dockerze) przez FUNDACJA_DATA_DIR.
+        data_dir = Path(
+            os.environ.get(
+                "FUNDACJA_DATA_DIR",
+                str(Path(__file__).resolve().parent.parent / "data"),
+            )
+        )
+        self.STATE_PATH = data_dir / "zdrowie_state.json"
 
     def _get_json(self, url, params=None):
         response = requests.get(
@@ -593,6 +601,7 @@ class GovService:
             return None
 
     def _save_zdrowie_state(self, state: dict) -> None:
+        self.STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
         self.STATE_PATH.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
 
     def _diff_items(

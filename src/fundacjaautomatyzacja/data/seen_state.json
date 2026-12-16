@@ -1,0 +1,13 @@
+{
+  "bon": [
+    "https://www.gov.pl/web/rpp",
+    "https://www.gov.pl/web/zdrowie",
+    "https://bip.brpo.gov.pl/pl"
+  ],
+  "sejm_prints": [
+    "https://www.sejm.gov.pl/sejm10.nsf/druk.xsp?nr=3452"
+  ],
+  "eli": [
+    "https://eli.gov.pl/eli/DU/2026/1653/ogl"
+  ]
+}
