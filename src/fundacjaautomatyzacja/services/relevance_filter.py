@@ -4,8 +4,13 @@ from pathlib import Path
 DEFAULT_WEIGHTS = {
     "high": 5,
     "medium": 2,
+    "context": 2,
     "exclude": -10,
 }
+
+# Maksymalny łączny bonus z ogólnych słów kontekstowych (np. "nabór" + "dotacj" + "konkurs ofert"),
+# aby sam żargon grantowy bez powiązania tematycznego nie przepuszczał nieistotnych konkursów.
+CONTEXT_MAX_BONUS = 2
 
 
 class RelevanceFilter:
@@ -19,7 +24,7 @@ class RelevanceFilter:
                 weights.get(tier, DEFAULT_WEIGHTS[tier]),
                 [kw.strip().casefold() for kw in data.get(tier, []) if kw.strip()],
             )
-            for tier in ("high", "medium", "exclude")
+            for tier in ("high", "medium", "context", "exclude")
         }
 
     def score_item(
@@ -38,17 +43,24 @@ class RelevanceFilter:
         haystack = " ".join([title, *kw_list, text]).casefold()
 
         score = 0
+        context_score = 0
         matched: list[str] = []
         excluded: list[str] = []
 
         for tier, (weight, words) in self.tiers.items():
             for kw in words:
                 if kw in haystack:
-                    score += weight
                     if tier == "exclude":
+                        score += weight
                         excluded.append(kw)
-                    else:
+                    elif tier == "context":
+                        context_score += weight
                         matched.append(kw)
+                    else:
+                        score += weight
+                        matched.append(kw)
+
+        score += min(context_score, CONTEXT_MAX_BONUS)
 
         return {
             "score": score,
@@ -59,7 +71,11 @@ class RelevanceFilter:
     def filter_items(self, items: list[dict], min_score: int = 4) -> list[dict]:
         scored: list[dict] = []
         for item in items:
-            extra_text = item.get("summary") or item.get("description") or item.get("text") or ""
+            extra_text = (
+                ""
+                if item.get("score_title_only")
+                else (item.get("summary") or item.get("description") or item.get("text") or "")
+            )
             result = self.score_item(
                 title=item.get("title", ""),
                 keywords=item.get("keywords", []),

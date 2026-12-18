@@ -2,12 +2,301 @@
   "bon": [
     "https://www.gov.pl/web/rpp",
     "https://www.gov.pl/web/zdrowie",
-    "https://bip.brpo.gov.pl/pl"
+    "https://bip.brpo.gov.pl/pl",
+    "https://www.pfron.org.pl/",
+    "https://niepelnosprawni.gov.pl/fundusz-solidarnosciowy-plan-wsparcia-na-2027-rok/",
+    "https://niepelnosprawni.gov.pl/baza-wiedzy/status-osoby-niepelnosprawnej/instytucje-orzekajace-procedury-orzekania-tryb-i-zasady/",
+    "https://niepelnosprawni.gov.pl/opieka-wytchnieniowa-2027-otwarty-konkurs-ofert-dla-organizacji-pozarzadowych/"
   ],
   "sejm_prints": [
-    "https://www.sejm.gov.pl/sejm10.nsf/druk.xsp?nr=3452"
+    "https://www.sejm.gov.pl/sejm10.nsf/druk.xsp?nr=3452",
+    "https://www.sejm.gov.pl/sejm10.nsf/druk.xsp?nr=3508"
   ],
   "eli": [
-    "https://eli.gov.pl/eli/DU/2026/1653/ogl"
+    "https://eli.gov.pl/eli/DU/2026/1653/ogl",
+    "https://eli.gov.pl/eli/DU/2026/1674/ogl",
+    "https://eli.gov.pl/eli/DU/2026/1703/ogl",
+    "https://eli.gov.pl/eli/DU/2026/1713/ogl"
+  ],
+  "clinical_trials": [
+    "https://clinicaltrials.gov/study/NCT07483294",
+    "https://clinicaltrials.gov/study/NCT05813457",
+    "https://clinicaltrials.gov/study/NCT07836348",
+    "https://clinicaltrials.gov/study/NCT06781801",
+    "https://clinicaltrials.gov/study/NCT07710989",
+    "https://clinicaltrials.gov/study/NCT07196462",
+    "https://clinicaltrials.gov/study/NCT07818668",
+    "https://clinicaltrials.gov/study/NCT04807530",
+    "https://clinicaltrials.gov/study/NCT07957391"
+  ],
+  "pubmed": [
+    "https://pubmed.ncbi.nlm.nih.gov/43194259/",
+    "https://pubmed.ncbi.nlm.nih.gov/43193486/",
+    "https://pubmed.ncbi.nlm.nih.gov/43194610/",
+    "https://pubmed.ncbi.nlm.nih.gov/43194608/",
+    "https://pubmed.ncbi.nlm.nih.gov/43190693/",
+    "https://pubmed.ncbi.nlm.nih.gov/43190590/",
+    "https://pubmed.ncbi.nlm.nih.gov/43192448/",
+    "https://pubmed.ncbi.nlm.nih.gov/43190737/",
+    "https://pubmed.ncbi.nlm.nih.gov/43193170/",
+    "https://pubmed.ncbi.nlm.nih.gov/43193578/",
+    "https://pubmed.ncbi.nlm.nih.gov/43193498/",
+    "https://pubmed.ncbi.nlm.nih.gov/43190736/",
+    "https://pubmed.ncbi.nlm.nih.gov/43191519/",
+    "https://pubmed.ncbi.nlm.nih.gov/43196980/",
+    "https://pubmed.ncbi.nlm.nih.gov/43193953/",
+    "https://pubmed.ncbi.nlm.nih.gov/43191927/",
+    "https://pubmed.ncbi.nlm.nih.gov/43196310/",
+    "https://pubmed.ncbi.nlm.nih.gov/43194447/",
+    "https://pubmed.ncbi.nlm.nih.gov/43194438/",
+    "https://pubmed.ncbi.nlm.nih.gov/43193841/",
+    "https://pubmed.ncbi.nlm.nih.gov/43193139/",
+    "https://pubmed.ncbi.nlm.nih.gov/43195041/",
+    "https://pubmed.ncbi.nlm.nih.gov/43195036/",
+    "https://pubmed.ncbi.nlm.nih.gov/43190723/",
+    "https://pubmed.ncbi.nlm.nih.gov/43193983/",
+    "https://pubmed.ncbi.nlm.nih.gov/43195125/",
+    "https://pubmed.ncbi.nlm.nih.gov/43187933/",
+    "https://pubmed.ncbi.nlm.nih.gov/43182228/",
+    "https://pubmed.ncbi.nlm.nih.gov/43186347/",
+    "https://pubmed.ncbi.nlm.nih.gov/43187812/",
+    "https://pubmed.ncbi.nlm.nih.gov/43187804/",
+    "https://pubmed.ncbi.nlm.nih.gov/43187798/",
+    "https://pubmed.ncbi.nlm.nih.gov/43187386/",
+    "https://pubmed.ncbi.nlm.nih.gov/43185870/",
+    "https://pubmed.ncbi.nlm.nih.gov/43182938/",
+    "https://pubmed.ncbi.nlm.nih.gov/43182823/",
+    "https://pubmed.ncbi.nlm.nih.gov/43182231/",
+    "https://pubmed.ncbi.nlm.nih.gov/43200545/",
+    "https://pubmed.ncbi.nlm.nih.gov/43198135/"
+  ],
+  "psychiatria_polska": [
+    "https://www.psychiatriapolska.pl/Reducing-the-risk-of-obesity-diabetes-and-metabolic-disorders-in-patients-treated,217883,0,2.html",
+    "https://www.psychiatriapolska.pl/Reducing-the-risk-of-obesity-diabetes-and-metabolic-disorders-in-patients-treated,224831,0,2.html",
+    "https://www.psychiatriapolska.pl/Expert-group-recommendations-on-the-use-of-antipsychotic-drugs-in-patients-with-somatic,208213,0,2.html",
+    "https://www.psychiatriapolska.pl/Expert-group-recommendations-on-the-use-of-antipsychotic-drugs-in-patients-with-somatic,208214,0,2.html",
+    "https://www.psychiatriapolska.pl/Psychiatric-disorders-among-adolescents-residing-at-Youth-Educational-Centers-in,207301,0,2.html",
+    "https://www.psychiatriapolska.pl/Twenty-year-trajectories-of-negative-symptoms-following-first-hospitalization-for,226293,0,2.html",
+    "http://psychiatria.org.pl/",
+    "https://www.psychiatriapolska.pl/Beyond-anti-psychotics-the-perspective-of-treating-negative-and-cognitive-symptoms,202253,0,2.html",
+    "http://www.archivespp.pl/",
+    "http://www.psychoterapiaptp.pl/"
+  ],
+  "ptp": [
+    "https://psychiatria.org.pl/sekcja_naukowa_suicydologii",
+    "https://psychiatria.org.pl/sekcja_zab_psych_niepelnosprawnych_intelektualnie",
+    "https://psychiatria.org.pl/komisja_ds_wspolpracy_z_ukraina",
+    "https://psychiatria.org.pl/strona_zarzadu_sekcji_psychiatrii_dzieci_i_mlodziezy",
+    "https://psychiatria.org.pl/fillia_lodzka_sekcji_psychiatrii_dzieci_i_mlodziezy_ptp",
+    "https://psychiatria.org.pl/filia_warszawska_sekcji_psychiatrii_dzieci_i_mlodziezy_ptp",
+    "https://psychiatria.org.pl/filia_wroclawska_sekcji_psychiatrii_dzieci_i_mlodziezy_ptp",
+    "https://psychiatria.org.pl/sekcja_psychiatrii_srodowiskowej_i_rehabilitacji",
+    "https://psychiatria.org.pl/sekcja_psychiatrii_sadowej",
+    "https://psychiatria.org.pl/strona_zarzadu_sekcji_psychoterapii",
+    "https://psychiatria.org.pl/lubelska_filia_sekcji_naukowej_psychoterapii_ptp",
+    "https://psychiatria.org.pl/sekcja_psychiatrii_biologicznej",
+    "https://psychiatria.org.pl/sekcja_naukowa_telepsychiatrii",
+    "https://psychiatria.org.pl/sekcji_psychiatrii_konsultacyjnej_i_interdyscyplinarnej_polskiego_towarzystwa_psychiatrycznego",
+    "https://psychiatria.org.pl/komisja_historii_psychiatrii_polskiej",
+    "https://psychiatria.org.pl/komisja_ds_ksztalcenia_w_psychiatrii",
+    "https://psychiatria.org.pl/komisja_psychiatrii_ekologicznej",
+    "https://psychiatria.org.pl/komisja_ds_promocji_psychiatrii"
+  ],
+  "niw": [
+    "https://niw.gov.pl/nasze-programy/proo/",
+    "https://niw.gov.pl/nasze-programy/nowefio/"
+  ],
+  "mp_psychiatria": [
+    "https://www.mp.pl/psychiatria/aktualnosci/468650,elblag-szpital-inwestuje-w-psychiatrie",
+    "https://www.mp.pl/psychiatria/aktualnosci/468332,mz-przedluza-pilotaz-czp",
+    "https://premium.mp.pl/czasopisma/psychiatria/2026/6/458590,dlugoterminowe-bezpieczenstwo-lekow-stosowanych-w-farmakoterapii-pacjentow-z-adhd-i-zaburzeniami-ze-spektrum-schizofrenii/?utm_source=mp.pl&utm_medium=box-periodical&utm_campaign=psychiatria_lek&utm_content=psychiatria",
+    "https://www.mp.pl/psychiatria/aktualnosci/468740,przewodniczaca-sejmowej-kz-o-ustawie-o-zawodzie-psychoterapeuty",
+    "https://www.mp.pl/psychiatria/aktualnosci/462779,o-przyszlosci-centrow-zdrowia-psychicznego",
+    "https://www.mp.pl/psychiatria/",
+    "https://www.mp.pl/psychiatria/aktualnosci/468407,blisko-80-proc-studentow-ug-z-objawami-leku-a-40-proc-depresji",
+    "https://www.mp.pl/psychiatria/aktualnosci/462576,am-msc-o-ksztalceniu-psychoterapeutow",
+    "https://www.mp.pl/psychiatria/leczenie/farmakoterapia/zab-psychot-i-schizofrenia/353247,najnowsze-leki-przeciwpsychotyczne",
+    "https://www.mp.pl/psychiatria/ekspert/wywiady/364847,ktore-kierunki-badan-w-zakresie-stosowania-psychodelikow-w-psychiatrii-sa-obiecujace",
+    "https://ads.mp.pl/www/delivery/ck.php?bannerid=101667",
+    "https://ads.mp.pl/www/delivery/ck.php?bannerid=103108",
+    "https://premium.mp.pl/czasopisma/psychiatria/2026/6/458589,roznice-miedzyplciowe-w-przypadku-schizofrenii-symptomatologia-skutecznosc-leczenia-i-dzialania-niepozadane/?utm_source=mp.pl&utm_medium=box-periodical&utm_campaign=psychiatria_lek&utm_content=psychiatria",
+    "https://premium.mp.pl/czasopisma/psychiatria/2026/6/458593,adhd-i-zaburzenia-psychotyczne-obecny-stan-wiedzy-i-rekomendacje-dobrej-praktyki-klinicznej/?utm_source=mp.pl&utm_medium=box-periodical&utm_campaign=psychiatria_lek&utm_content=psychiatria",
+    "https://premium.mp.pl/czasopisma/psychiatria/2026/6/458595,postepy-psychiatrii-dzieci-i-mlodziezy/?utm_source=mp.pl&utm_medium=box-periodical&utm_campaign=psychiatria_lek&utm_content=psychiatria",
+    "https://www.mp.pl/psychiatria/aktualnosci/468301,135-lat-szpitala-w-tworkach",
+    "https://premium.mp.pl/czasopisma/psychiatria/2026/6/458592,czy-kruszenie-lekow-przez-personel-medyczny-przed-podaniem-pacjentowi-moze-stanowic-blad-medyczny/?utm_source=mp.pl&utm_medium=box-periodical&utm_campaign=psychiatria_lek&utm_content=psychiatria",
+    "https://www.mp.pl/psychiatria/aktualnosci/468796,spor-o-uregulowanie-zawodu-psychoterapeuty-na-posiedzeniu-sejmowej-komisji-zdrowia"
+  ],
+  "fundusze_ngo": [
+    "https://fundusze.ngo.pl/554075-konkurs-pfron-kultura-wrazliwa-iii-edycja.html",
+    "https://fundusze.ngo.pl/554683-promocja-zdrowia-oraz-dzialania-profilaktyczne-majace-na-celu-zapobieganie-zaburzeniom-psychicznym-554683.html",
+    "https://fundusze.ngo.pl/553264-ogloszenie-otwartego-konkursu-ofert-na-realizacje-w-2027-roku-zadan-publicznych-nalezacych-do-powiatu-hajnowskiego-w-sferze-ochrony-zdrowia.html",
+    "https://fundusze.ngo.pl/554935-fundusz-mlodziezowy-nabor-w-ramach-priorytetu-1.html",
+    "https://fundusze.ngo.pl/555336-zachowac-pamiec-2027-program-dotacyjny-dla-projektow-o-tematyce-narodowego-socjalizmu.html",
+    "https://fundusze.ngo.pl/551756-nabor-do-programu-rzezba-w-przestrzeni-publicznej-2027.html",
+    "https://fundusze.ngo.pl/555333-upowszechnianie-i-ochrone-wolnosci-i-praw-czlowieka-oraz-swobod-obywatelskich.html",
+    "https://fundusze.ngo.pl/555334-konkurs-ofert-opolska-turystyka-555334.html",
+    "https://fundusze.ngo.pl/555286-administrowanie-stadionem-miejskim-im-grzegorza-mielcarskiego-w-chelmnie-555286.html",
+    "https://fundusze.ngo.pl/555309-rozwoj-sportu-w-kategorii-senior-555309.html",
+    "https://fundusze.ngo.pl/555293-upowszechnianie-i-rozwoj-kultury-fizyznej-i-sportu-555293.html",
+    "https://fundusze.ngo.pl/555355-wspieranie-dzialalnosci-zmierzajacej-do-poprawy-funkcjonowania-w-spolecznosci-lokalnej-osob-z-niepelnosprawnosciami-555355.html",
+    "https://fundusze.ngo.pl/555391-europejski-korpus-solidarnosci-projekty-wolontariatu-nabor-wnioskow-2027-runda-1.html"
+  ],
+  "lancet_psychiatry": [
+    "https://www.thelancet.com/journals/lanpsy/article/PIIS2215-0366(26)00343-3/fulltext?rss=yes",
+    "https://www.thelancet.com/journals/lanpsy/article/PIIS2215-0366(26)00346-9/fulltext?rss=yes",
+    "https://www.thelancet.com/journals/lanpsy/article/PIIS2215-0366(26)00323-8/fulltext?rss=yes",
+    "https://www.thelancet.com/journals/lanpsy/article/PIIS2215-0366(26)00352-4/fulltext?rss=yes",
+    "https://www.thelancet.com/journals/lanpsy/article/PIIS2215-0366(26)00243-9/fulltext?rss=yes",
+    "https://www.thelancet.com/journals/lanpsy/article/PIIS2215-0366(26)00342-1/fulltext?rss=yes",
+    "https://www.thelancet.com/journals/lanpsy/article/PIIS2215-0366(26)00344-5/fulltext?rss=yes"
+  ],
+  "frontiers_psychiatry": [
+    "https://www.frontiersin.org/articles/10.3389/fpsyt.2026.2000698",
+    "https://www.frontiersin.org/articles/10.3389/fpsyt.2026.1985330",
+    "https://www.frontiersin.org/articles/10.3389/fpsyt.2026.1957983",
+    "https://www.frontiersin.org/articles/10.3389/fpsyt.2026.2019337",
+    "https://www.frontiersin.org/articles/10.3389/fpsyt.2026.2000322",
+    "https://www.frontiersin.org/articles/10.3389/fpsyt.2026.1944094",
+    "https://www.frontiersin.org/articles/10.3389/fpsyt.2026.1946120",
+    "https://www.frontiersin.org/articles/10.3389/fpsyt.2026.2045234",
+    "https://www.frontiersin.org/articles/10.3389/fpsyt.2026.2010748",
+    "https://www.frontiersin.org/articles/10.3389/fpsyt.2026.1988569",
+    "https://www.frontiersin.org/articles/10.3389/fpsyt.2026.2013159",
+    "https://www.frontiersin.org/articles/10.3389/fpsyt.2026.2052898",
+    "https://www.frontiersin.org/articles/10.3389/fpsyt.2026.2005458",
+    "https://www.frontiersin.org/articles/10.3389/fpsyt.2026.2034824",
+    "https://www.frontiersin.org/articles/10.3389/fpsyt.2026.2023606",
+    "https://www.frontiersin.org/articles/10.3389/fpsyt.2026.1972930"
+  ],
+  "medrxiv": [
+    "https://www.medrxiv.org/content/10.64898/2026.10.26.26366451",
+    "https://www.medrxiv.org/content/10.64898/2026.12.08.26369506",
+    "https://www.medrxiv.org/content/10.64898/2026.12.07.26369890",
+    "https://www.medrxiv.org/content/10.64898/2026.12.08.26369920",
+    "https://www.medrxiv.org/content/10.64898/2026.12.09.26370030"
+  ],
+  "openalex": [
+    "https://doi.org/10.65382/2221-8688-2027-1-170-180",
+    "https://doi.org/10.1007/978-3-032-43784-6_36",
+    "https://doi.org/10.1007/978-3-032-10303-1_32",
+    "https://doi.org/10.1007/978-3-032-10303-1_34",
+    "https://doi.org/10.7860/jcdr/2027/88237.24869"
+  ],
+  "nimh": [
+    "https://www.nimh.nih.gov/news/science-updates/developing-tools-for-measuring-mental-health-outcomes",
+    "https://www.nimh.nih.gov/news/science-updates/2024/brain-connectivity-linked-with-cognition-in-people-with-early-psychosis"
+  ],
+  "eog": [
+    "https://www.eog.gov.pl/pl/poland/news/sprawdz-aktualne-konkursy-z-funduszy-norweskich-i-eog",
+    "https://www.eog.gov.pl/pl/poland/news/call-proposals-green-innovations-women-led-businesses",
+    "https://www.eog.gov.pl/pl/poland/news/new-call-proposals-funding-green-innovations"
+  ],
+  "pzh": [
+    "https://www.pzh.gov.pl/komunikat-w-sprawie-incydentu-cyberbezpieczenstwa/",
+    "https://www.pzh.gov.pl/suplementy-diety-to-nie-produkty-lecznicze-wiedza-w-pigulce-dla-pracownikow-ochrony-zdrowia/"
+  ],
+  "pfron": [
+    "https://www.pfron.org.pl/aktualnosci/szczegoly-aktualnosci/news/infolinie-pfron-numer-wewnetrzny-3-i-4-16-18-grudnia/",
+    "https://www.pfron.org.pl/aktualnosci/szczegoly-aktualnosci/news/nowe-adresy-stron-pfron/",
+    "https://www.pfron.org.pl/aktualnosci/szczegoly-aktualnosci/news/pfron-rowniez-w-portalu-govpl/",
+    "https://www.pfron.org.pl/aktualnosci/szczegoly-aktualnosci/news/pkd-2025-od-1-stycznia-2027-r-zastosowanie-w-dofinansowaniu-do-wynagrodzen-osob-z-niepelnospra/"
+  ],
+  "ema": [
+    "https://www.ema.europa.eu/en/news/multi-agency-report-emphasises-need-sustained-action-antimicrobial-use-tackle-resistance"
+  ],
+  "npj_schizophrenia": [
+    "https://www.nature.com/articles/s41537-026-00834-y"
+  ],
+  "eu_funding": [
+    "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/projects-details/43353764/101183673/ERASMUS2027",
+    "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/projects-details/43332642/101162928/EU4H",
+    "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/projects-details/43353764/101132089/ERASMUS2027",
+    "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/support/faq/16243",
+    "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/support/faq/9553",
+    "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/support/faq/86841",
+    "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/support/faq/9251"
+  ],
+  "rodzina": [
+    "https://www.gov.pl/web/rodzina/fundusz-solidarnosciowy"
+  ],
+  "pfron_ngo": [
+    "https://ipfronplus.pfron.org.pl/",
+    "https://www.pfron.org.pl/o-funduszu/projekty/projekty-pfron/"
+  ],
+  "ngo_pl": [
+    "https://publicystyka.ngo.pl/zanim-bedzie-za-pozno-port-dzieciak-wsparcie-dzieci-w-kryzysie-psychicznym-rodzicow-rodziny"
+  ],
+  "zdrowie_komunikaty": [
+    "https://www.gov.pl/web/zdrowie/informacja-ministra-zdrowia-dotyczaca-wymiany-danych-w-zakresie-karty-pacjenta"
+  ],
+  "rynek_zdrowia": [
+    "https://www.rynekzdrowia.pl/Prawo/Tlumy-na-sejmowej-komisji-6-godzin-debaty-Nie-ma-zgody-jak-ratowac-zdrowie-psychiczne-Polakow,292633,2.html",
+    "https://www.rynekzdrowia.pl/Polityka-zdrowotna/Psychoterapeuci-jak-optometrysci-bez-samorzadu-Psycholog-proponuje-panstwowy-rejestr,292636,14.html",
+    "https://www.rynekzdrowia.pl/Farmacja/Czy-1-stycznia-bedzie-problem-z-receptami-Lekarze-zaskoczeni-Ministerstwo-Zdrowia-nie-rozumie,292534,6.html",
+    "https://www.rynekzdrowia.pl/Badania-i-rozwoj/Mial-niestabilna-reke-i-ciagle-bolalo-Lekarze-z-Bytomia-znalezli-sposob,292601,11.html",
+    "https://www.rynekzdrowia.pl/Prawo/Zarzuty-o-manipulowanie-lista-Debata-w-Sejmie-zdominowana-przez-jedna-strone,292644,2.html",
+    "https://www.rynekzdrowia.pl/Polityka-zdrowotna/Corka-z-depresja-u-bioenergetyka-Niepoprawialny-projekt-ustawy,292641,14.html",
+    "https://www.rynekzdrowia.pl/Polityka-zdrowotna/Nazywaja-mnie-sekciarka-Psychoterapeutka-broni-ustawy-o-zawodzie,292640,14.html",
+    "https://www.rynekzdrowia.pl/Polityka-zdrowotna/Innowacyjne-terapie-powinny-jak-najszybciej-trafiac-do-pacjentow-Czas-na-Polske,292627,14.html",
+    "https://www.rynekzdrowia.pl/Farmacja/Za-jeden-lek-ponad-100-zl-mniej-za-inny-20-razy-wiecej-Tak-od-stycznia-zmienia-sie-ceny,292668,6.html",
+    "https://www.rynekzdrowia.pl/Polityka-zdrowotna/Komisja-Zdrowia-rozpatruje-projekt-a-pod-Sejmem-protest-Szkodliwy-dla-pacjentow,292679,14.html",
+    "https://www.rynekzdrowia.pl/Polityka-zdrowotna/Decyzja-zapadla-w-kilka-minut-Projekt-o-psychoterapeutach-przetrwal-teraz-wyscig-z-czasem,292662,14.html",
+    "https://www.rynekzdrowia.pl/Polityka-zdrowotna/Calej-Polsce-smieje-sie-w-twarz-Tak-chca-karac-lekarzy-oszustow-W-tle-salon-Porsche,292686,14.html",
+    "https://www.rynekzdrowia.pl/Polska-i-swiat/Lekarze-dawali-mu-10-proc-szans-Brytyjczyk-szuka-Polaka-ktory-uratowal-mu-zycie-po-zamachu-w-Krakowie,292685,15.html",
+    "https://www.rynekzdrowia.pl/Prawo/Koniec-upokarzajacych-wizyt-przed-komisja-ZUS-Zmiany-w-systemie-orzecznictwa-lekarskiego-ZUS-przyniosa-ulge-nieuleczalnie-chorym,292661,2.html",
+    "https://www.rynekzdrowia.pl/Prawo/Jest-podpis-prezydenta-nowa-grupa-z-przywilejami-Znizki-na-bilety-i-lekarze-bez-kolejek,292660,2.html"
+  ],
+  "termedia": [
+    "https://www.termedia.pl/poz/Konferencja-Psychiatria-w-POZ-po-raz-trzeci,70482.html",
+    "https://www.termedia.pl/mz/Ministerstwo-aktualizuje-liste-bezplatnych-lekow-Sa-przeznaczone-dla-chorych-narazonych-na-dzialanie-azbestu,70480.html",
+    "https://www.termedia.pl/mz/Czesc-szpitali-z-mniejszym-finansowaniem-na-posilki,70471.html",
+    "https://www.termedia.pl/mz/Podzespol-ds-ochrony-zdrowia-o-sytuacji-systemu-Zaczelo-sie-od-kontrowersji,70506.html",
+    "https://www.termedia.pl/mz/Ustawa-o-zawodzie-psychoterapeuty-wraca-do-sejmowej-podkomisji,70508.html"
+  ],
+  "gazeta_lekarska": [
+    "https://gazetalekarska.pl/czy-jest-na-sali-lekarz-rusza-kampania-na-rzecz-zdrowia-psychicznego-medykow/",
+    "https://gazetalekarska.pl/nowa-lista-lekow-refundowanych-od-stycznia-23-nowe-terapie/",
+    "https://gazetalekarska.pl/nie-dla-wykorzystywania-zawodu-lekarza-do-okradania-pacjentow/"
+  ],
+  "gazeta_prawna": [
+    "https://www.gazetaprawna.pl/biznes/zdrowie/artykuly/11417737,nowe-limity-dla-lekarzy-moga-zmienic-dostep-do-leczenia-na-nfz.html",
+    "https://www.gazetaprawna.pl/biznes/zdrowie/artykuly/11417942,kto-od-stycznia-2027-roku-moze-dostac-diaflix-z-refundacja.html",
+    "https://www.gazetaprawna.pl/wiadomosci/kraj/artykuly/11417686,budzet-wsparcie-osob-z-niepelnosprawnosciami-2027.html",
+    "https://www.gazetaprawna.pl/biznes/zdrowie/artykuly/11418362,rezonans-kregoslupa-na-nfz-tak-moze-sie-zmienic-skierowanie.html",
+    "https://www.gazetaprawna.pl/biznes/zdrowie/artykuly/11418410,mz-chce-refundowac-paxneury-na-adhd-u-dzieci-od-stycznia-2027.html",
+    "https://www.gazetaprawna.pl/biznes/zdrowie/artykuly/11418376,darmowe-leki-dla-seniorow-co-sie-zmieni-od-1-stycznia-2027.html"
+  ],
+  "batory": [
+    "https://www.batory.org.pl/programy-dotacyjne/fundusz-dzialaj-dalej/#tabs_tab-1"
+  ],
+  "medexpress": [
+    "https://www.medexpress.pl/kalendarium/wydarzenie/3876/",
+    "https://www.medexpress.pl/pacjent/pacjent-niewspolpracujacy-czyli-jaki-eksperci-debatowali-o-tym-w-biurze-rzecznika-praw-obywatelskich/",
+    "https://www.medexpress.pl/zawody-medyczne/usmiech-pacjentki-odebral-jako-zachete-rzecznik-praw-pacjenta-sam-zglaszal-samorzadowi-lekarskiemu-przypadki-naduzyc-seksualnych-wobec-kobiet/"
+  ],
+  "europe_pmc": [
+    "https://europepmc.org/article/PMC/PMC13845650",
+    "https://europepmc.org/article/MED/43182228",
+    "https://europepmc.org/article/MED/43166297",
+    "https://europepmc.org/article/PPR/PPR1391102",
+    "https://europepmc.org/article/PMC/PMC13875579",
+    "https://europepmc.org/article/PMC/PMC13869747",
+    "https://europepmc.org/article/PMC/PMC13870027",
+    "https://europepmc.org/article/PPR/PPR1391889",
+    "https://europepmc.org/article/MED/43182231",
+    "https://europepmc.org/article/PPR/PPR1391383",
+    "https://europepmc.org/article/PPR/PPR1390863",
+    "https://europepmc.org/article/MED/43170306",
+    "https://europepmc.org/article/PPR/PPR1391351",
+    "https://europepmc.org/article/MED/43168254",
+    "https://europepmc.org/article/PPR/PPR1391085",
+    "https://europepmc.org/article/MED/43164460",
+    "https://europepmc.org/article/PPR/PPR1389417",
+    "https://europepmc.org/article/MED/43166032",
+    "https://europepmc.org/article/PPR/PPR1391093",
+    "https://europepmc.org/article/MED/43165507"
+  ],
+  "rpp": [
+    "https://www.gov.pl/web/rpp/borelioza-decyzja-rzecznika-praw-pacjenta-w-sprawie-suplementacji-ziolowej"
   ]
 }
